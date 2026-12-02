@@ -12,12 +12,12 @@ import { Pagination } from '../../../components/pagination/pagination';
 const PAR_PAGE = 20;
 
 @Component({
-  selector: 'app-admin-vetements',
+  selector: 'app-gestion-vetements',
   imports: [CurrencyPipe, RouterLink, ImageUrlPipe, BarreRecherche, Pagination],
-  templateUrl: './admin-vetements.html',
-  styleUrl: './admin-vetements.scss',
+  templateUrl: './gestion-vetements.html',
+  styleUrl: './gestion-vetements.scss',
 })
-export class AdminVetements {
+export class GestionVetements {
   private vetementService = inject(VetementService);
 
   texte = signal('');

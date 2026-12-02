@@ -19,7 +19,11 @@ const fauxModeles = () => ({
   },
   utilisateur: {
     findUnique: mock.fn(async () => null),
+    findMany: mock.fn(async () => []),
+    count: mock.fn(async () => 0),
     create: mock.fn(async ({ data }) => ({ id: 2, role: 'client', ...data })),
+    update: mock.fn(async ({ where, data }) => ({ id: where.id, ...data })),
+    delete: mock.fn(async () => ({})),
   },
   categorie: { findMany: mock.fn(async () => []) },
   vetement: {

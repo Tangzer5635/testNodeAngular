@@ -25,20 +25,20 @@ test('envoyer une image en tant que client : 403', async () => {
 
 test("un fichier qui n'est pas une image est refusé", async () => {
   const { status } = await appeler('POST', '/api/images', {
-    jeton: jetonDe('admin'),
+    jeton: jetonDe('gestionnaire'),
     formulaire: formulaireAvec('bonjour', 'text/plain', 'note.txt'),
   });
   assert.equal(status, 400);
 });
 
 test('sans fichier : 400', async () => {
-  const { status } = await appeler('POST', '/api/images', { jeton: jetonDe('admin'), formulaire: new FormData() });
+  const { status } = await appeler('POST', '/api/images', { jeton: jetonDe('gestionnaire'), formulaire: new FormData() });
   assert.equal(status, 400);
 });
 
 test('une image PNG est enregistrée sous un nom unique', async () => {
   const { status, corps } = await appeler('POST', '/api/images', {
-    jeton: jetonDe('admin'),
+    jeton: jetonDe('gestionnaire'),
     formulaire: formulaireAvec('faux-png', 'image/png', 'photo.png'),
   });
   assert.equal(status, 201);

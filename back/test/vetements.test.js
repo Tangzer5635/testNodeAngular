@@ -60,7 +60,7 @@ test('vêtement introuvable : 404', async () => {
 
 test('créer un vêtement sans nom : 400', async () => {
   const { status } = await appeler('POST', '/api/vetements', {
-    jeton: jetonDe('admin'),
+    jeton: jetonDe('gestionnaire'),
     json: { prix: 10, categorie: 'sweats' },
   });
   assert.equal(status, 400);
@@ -75,9 +75,18 @@ test('un client ne peut pas créer de vêtement : 403', async () => {
   assert.equal(status, 403);
 });
 
-test('créer un vêtement avec ses tailles', async () => {
+test('un admin ne gère plus les vêtements : 403', async () => {
   const { status } = await appeler('POST', '/api/vetements', {
     jeton: jetonDe('admin'),
+    json: { nom: 'Pull', prix: 10, categorie: 'sweats' },
+  });
+  assert.equal(status, 403);
+  assert.equal(prisma.vetement.create.mock.callCount(), 0);
+});
+
+test('créer un vêtement avec ses tailles', async () => {
+  const { status } = await appeler('POST', '/api/vetements', {
+    jeton: jetonDe('gestionnaire'),
     json: { nom: 'Pull', prix: 10, categorie: 'sweats', tailles: [{ taille: 'M', stock: 4 }] },
   });
   assert.equal(status, 201);

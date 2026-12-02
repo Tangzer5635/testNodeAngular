@@ -11,11 +11,12 @@ export const getAll = async (req, res) => {
   const limit = Math.min(Math.max(Number(req.query.limit) || 12, 1), 50);
   const offset = Math.max(Number(req.query.offset) || 0, 0);
 
-  res.json(await vetementService.getAll({ recherche, categorie, tri, limit, offset }));
+  const role = req.utilisateur?.role; // undefined pour un visiteur
+  res.json(await vetementService.getAll({ recherche, categorie, tri, limit, offset, role }));
 };
 
 export const getById = async (req, res) => {
-  res.json(await vetementService.getById(Number(req.params.id)));
+  res.json(await vetementService.getById(Number(req.params.id), req.utilisateur?.role));
 };
 
 export const create = async (req, res) => {

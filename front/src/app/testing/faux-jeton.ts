@@ -8,5 +8,5 @@ const base64url = (texte: string) =>
 export const fauxJeton = (contenu: object) => `${base64url('{"alg":"HS256"}')}.${base64url(JSON.stringify(contenu))}.signature`;
 
 // Expire dans une heure
-export const jetonDe = (role: 'admin' | 'client', nom = 'Léa') =>
+export const jetonDe = (role: 'client' | 'vip' | 'gestionnaire' | 'admin', nom = 'Léa') =>
   fauxJeton({ sub: 1, email: 'lea@test.fr', nom, role, exp: Math.floor(Date.now() / 1000) + 3600 });

@@ -19,10 +19,18 @@ export class Connexion {
   });
   erreur = signal('');
 
+  // Chaque rôle arrive sur sa page après la connexion
+  private pageDAccueil(): string {
+    if (this.auth.estAdmin()) return '/admin';
+    if (this.auth.estGestionnaire()) return '/gestion';
+    if (this.auth.estVip()) return '/vip';
+    return '/';
+  }
+
   valider(): void {
     const { email, motDePasse } = this.form.getRawValue();
     this.auth.login(email, motDePasse).subscribe({
-      next: () => this.router.navigate([this.auth.estAdmin() ? '/admin' : '/']),
+      next: () => this.router.navigate([this.pageDAccueil()]),
       error: (e) => this.erreur.set(e.error?.message ?? 'Connexion impossible'),
     });
   }

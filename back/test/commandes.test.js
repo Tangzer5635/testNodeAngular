@@ -47,7 +47,7 @@ test('commande réussie : stock décrémenté et total calculé côté serveur',
 });
 
 test('statut inconnu : 400', async () => {
-  const { status } = await appeler('PATCH', '/api/commandes/1', { jeton: jetonDe('admin'), json: { statut: 'perdue' } });
+  const { status } = await appeler('PATCH', '/api/commandes/1', { jeton: jetonDe('gestionnaire'), json: { statut: 'perdue' } });
   assert.equal(status, 400);
 });
 
@@ -57,7 +57,7 @@ test("annuler une commande remet les articles en stock", async () => {
     statut: 'en_attente',
     lignes: [{ vetementId: 3, taille: 'L', quantite: 2 }],
   }));
-  const { status } = await appeler('PATCH', '/api/commandes/1', { jeton: jetonDe('admin'), json: { statut: 'annulee' } });
+  const { status } = await appeler('PATCH', '/api/commandes/1', { jeton: jetonDe('gestionnaire'), json: { statut: 'annulee' } });
   assert.equal(status, 200);
   const remise = prisma.stock.updateMany.mock.calls[0].arguments[0];
   assert.deepEqual(remise, { where: { vetementId: 3, taille: 'L' }, data: { quantite: { increment: 2 } } });

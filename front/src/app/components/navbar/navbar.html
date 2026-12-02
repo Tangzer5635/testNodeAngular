@@ -13,6 +13,12 @@
 
       @if (auth.estConnecte()) {
         <a routerLink="/mes-commandes" routerLinkActive="actif">Mes commandes</a>
+        @if (auth.estVip()) {
+          <a routerLink="/vip" routerLinkActive="actif" class="lien-vip">VIP</a>
+        }
+        @if (auth.estGestionnaire()) {
+          <a routerLink="/gestion" routerLinkActive="actif">Gestion</a>
+        }
         @if (auth.estAdmin()) {
           <a routerLink="/admin" routerLinkActive="actif">Admin</a>
         }

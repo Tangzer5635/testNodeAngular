@@ -28,6 +28,7 @@
 
   a { text-decoration: none; color: $texte-doux; }
   a:hover, a.actif { color: $texte; }
+  .lien-vip { color: $attente; font-weight: 600; }
 }
 
 .pastille {
