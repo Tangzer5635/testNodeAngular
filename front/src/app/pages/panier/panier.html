@@ -1,0 +1,45 @@
+<div class="page">
+  <h1>Ton panier <span>({{ panier.nombre() }})</span></h1>
+
+  <div class="contenu">
+    <div class="lignes">
+      @for (l of panier.lignes(); track l.vetementId + l.taille) {
+        <div class="ligne">
+          <img [src]="imagesUrl + '/' + l.image" [alt]="l.nom" />
+          <div class="details">
+            <strong>{{ l.nom }}</strong>
+            <span class="etiquette">Taille {{ l.taille }} · × {{ l.quantite }}</span>
+          </div>
+          <span class="prix">{{ l.prix * l.quantite | currency: 'EUR' }}</span>
+          <button class="lien" (click)="panier.retirer(l)">Retirer</button>
+        </div>
+      } @empty {
+        <div class="vide">
+          <p>Ton panier est vide.</p>
+          <button routerLink="/">Voir le catalogue</button>
+        </div>
+      }
+    </div>
+
+    @if (panier.lignes().length > 0) {
+      <aside class="recap">
+        <h2>Récap</h2>
+        <div class="total">
+          <span>Total</span>
+          <span class="prix">{{ panier.total() | currency: 'EUR' }}</span>
+        </div>
+
+        @if (auth.estConnecte()) {
+          <label>Adresse de livraison <input [formControl]="adresse" placeholder="12 rue des Lilas" /></label>
+          @if (erreur()) {
+            <p class="erreur">{{ erreur() }}</p>
+          }
+          <button [disabled]="adresse.invalid" (click)="commander()">Commander →</button>
+        } @else {
+          <p>Connecte-toi pour passer commande.</p>
+          <button routerLink="/connexion">Se connecter</button>
+        }
+      </aside>
+    }
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<section class="hero page">
+  <h1>Nouvelle<br /><span>collection</span></h1>
+</section>
+<div class="page">
+  <div class="grille">
+    @for (v of vetements(); track v.id; let i = $index) {
+      <a class="carte" [routerLink]="['/vetements', v.id]" [style.--i]="i">
+        <div class="visuel">
+          <img [src]="imagesUrl + '/' + v.image" [alt]="v.nom" />
+          <span class="prix-badge">{{ v.prix | currency: 'EUR' }}</span>
+        </div>
+        <div class="infos">
+          <span class="etiquette">{{ v.categorie.nom }}</span>
+          <h2>{{ v.nom }}</h2>
+        </div>
+      </a>
+    } @empty {
+      <p>Aucun vêtement pour l'instant.</p>
+    }
+  </div>
+</div>

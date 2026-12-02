@@ -1,0 +1,19 @@
+import { Categorie } from './categorie'
+
+export interface Stock {
+    id:number;
+    vetementId:number;
+    taille:string;
+    quantite:number;
+}
+
+export interface Vetement {
+    id:number;
+    nom:string;
+    description:string|null;
+    prix:string;
+    image:string|null;
+    categorieId:number;
+    categorie:Categorie;
+    stocks:Stock[];
+}

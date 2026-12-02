@@ -1,0 +1,22 @@
+<header class="entete">
+
+  <nav class="navbar">
+    <a routerLink="/" class="logo">NodeAngularTest<span>.</span></a>
+
+    <div class="liens">
+      <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Catalogue</a>
+      <a routerLink="/panier" routerLinkActive="actif">
+        Panier
+        @if (panier.nombre() > 0) {
+          <span class="pastille">{{ panier.nombre() }}</span>
+        }
+      </a>
+
+      @if (auth.estConnecte()) {
+        <button class="contour" (click)="auth.logout()">Déconnexion</button>
+      } @else {
+        <button routerLink="/connexion">Connexion</button>
+      }
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,18 @@
+<section class="auth page">
+  <div>
+    <span class="etiquette">Espace membre</span>
+    <h1>Content<br />de te<br />revoir<span>.</span></h1>
+  </div>
+
+  <form class="formulaire" [formGroup]="form" (ngSubmit)="valider()">
+    <label>Email <input type="email" formControlName="email" /></label>
+    <label>Mot de passe <input type="password" formControlName="motDePasse" /></label>
+
+    @if (erreur()) {
+      <p class="erreur">{{ erreur() }}</p>
+    }
+
+    <button type="submit" [disabled]="form.invalid">Se connecter →</button>
+    <p>Pas encore de compte ? <a routerLink="/inscription">Créer un compte</a></p>
+  </form>
+</section>

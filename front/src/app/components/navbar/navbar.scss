@@ -1,0 +1,91 @@
+@use 'variables' as *;
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba($fond, 0.75);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid $bordure;
+}
+
+// Bandeau qui défile en continu
+.bandeau {
+  overflow: hidden;
+  white-space: nowrap;
+  background: $accent;
+  color: $fond;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  padding: 0.35rem 0;
+}
+
+.defile {
+  display: inline-flex;
+  animation: defiler 30s linear infinite;
+}
+
+@keyframes defiler {
+  to { transform: translateX(-50%); }
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: $largeur-page;
+  margin: 0 auto;
+  padding: $espace-m $espace-l;
+}
+
+.logo {
+  font-family: $police-titre;
+  font-size: 2rem;
+  text-decoration: none;
+  span { color: $accent; }
+}
+
+.liens {
+  display: flex;
+  align-items: center;
+  gap: $espace-l;
+
+  a {
+    position: relative;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+
+    // Soulignement animé
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: $accent-2;
+      transition: width $transition;
+    }
+    &:hover::after, &.actif::after { width: 100%; }
+  }
+}
+
+.pastille {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  margin-left: $espace-xs;
+  border-radius: 999px;
+  background: $accent-2;
+  color: $fond;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.bonjour { color: $texte-doux; font-size: 0.85rem; }

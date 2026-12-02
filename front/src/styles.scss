@@ -1,0 +1,149 @@
+@use 'variables' as *;
+
+// Base
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: $texte;
+  font-family: $police;
+  font-size: $taille-texte;
+  line-height: 1.5;
+  background:
+    radial-gradient(circle at 0% 0%, rgba($accent, 0.22), transparent 40%),
+    radial-gradient(circle at 100% 40%, rgba($accent-2, 0.07), transparent 35%),
+    $fond;
+  background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  font-family: $police-titre;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0 0 $espace-m;
+}
+
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+::selection { background: $accent; color: $fond; }
+
+.page {
+  max-width: $largeur-page;
+  margin: 0 auto;
+  padding: $espace-l;
+}
+
+// Boutons : plein par défaut, .contour = bordure seule, .lien = ressemble à un lien
+button {
+  font: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: $espace-s $espace-l;
+  border: 2px solid $accent;
+  border-radius: $rayon;
+  background: $accent;
+  color: $texte;
+  cursor: pointer;
+  transition: background $transition, color $transition, border-color $transition, transform $transition;
+
+  &:hover:not(:disabled) { background: $accent-2; border-color: $accent-2; color: $fond; transform: translateY(-2px); }
+  &:disabled { opacity: 0.35; cursor: default; }
+
+  &.contour {
+    background: transparent;
+    border-color: $bordure;
+    color: $texte;
+    &:hover:not(:disabled) { background: transparent; border-color: $accent; color: $texte; }
+  }
+
+  &.lien {
+    background: none;
+    border: none;
+    padding: 0;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    color: $texte-doux;
+    text-decoration: underline;
+    &:hover:not(:disabled) { background: none; color: $accent; transform: none; }
+  }
+}
+
+// Champs
+input, select, textarea {
+  font: inherit;
+  padding: $espace-m;
+  border: none;
+  border-bottom: 2px solid $bordure;
+  border-radius: $rayon $rayon 0 0;
+  background: $surface;
+  color: inherit;
+  transition: border-color $transition;
+  &:focus { outline: none; border-color: $accent; }
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: $espace-xs;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $texte-doux;
+}
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: $espace-l;
+  max-width: 400px;
+  margin: $espace-xl auto;
+}
+
+.erreur { color: $danger; margin: 0; }
+
+// Pages connexion / inscription : grand titre à gauche, formulaire à droite
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $espace-xl;
+  align-items: center;
+  min-height: 75vh;
+
+  h1 { font-size: clamp(3rem, 8vw, 7rem); line-height: 0.9; span { color: $accent; } }
+  .formulaire { margin: 0; width: 100%; }
+  p a { color: $accent-2; }
+
+  @media (max-width: 800px) { grid-template-columns: 1fr; min-height: auto; }
+}
+
+// Grille de cartes
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: $espace-xl $espace-l;
+}
+
+.carte {
+  display: block;
+  text-decoration: none;
+
+  img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: $rayon; }
+  .infos { padding: $espace-m 0; }
+  h2 { font-size: 1.6rem; margin: $espace-xs 0 0; transition: color $transition; }
+  &:hover h2 { color: $accent; }
+}
+
+// Petits éléments de texte
+.etiquette {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: $accent-2;
+}
+
+.prix { color: $accent-2; font-weight: 700; }
