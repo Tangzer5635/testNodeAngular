@@ -1,43 +1,37 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
-import { debounceTime, distinctUntilChanged, switchMap, tap } from 'rxjs';
+import { switchMap } from 'rxjs';
 import { VetementService } from '../../services/vetement';
 import { CategorieService } from '../../services/categorie';
-import { environment } from '../../../environments/environment';
 import { Tri } from '../../models/vetement';
+import { BarreRecherche } from '../../components/barre-recherche/barre-recherche';
+import { Option, Selecteur } from '../../components/selecteur/selecteur';
+import { CarteVetement } from '../../components/carte-vetement/carte-vetement';
+import { Pagination } from '../../components/pagination/pagination';
 
 const PAR_PAGE = 12;
 
 @Component({
   selector: 'app-catalogue',
-  imports: [CurrencyPipe, RouterLink, ReactiveFormsModule],
+  imports: [BarreRecherche, Selecteur, CarteVetement, Pagination],
   templateUrl: './catalogue.html',
   styleUrl: './catalogue.scss',
 })
 export class Catalogue {
   private vetementService = inject(VetementService);
+  private categories = toSignal(inject(CategorieService).getAll(), { initialValue: [] });
 
-  imagesUrl = environment.imagesUrl;
-  categories = toSignal(inject(CategorieService).getAll(), { initialValue: [] });
+  // Boutons de catégories : « Tout » puis une par catégorie
+  optionsCategories = computed<Option[]>(() => [
+    { valeur: '', libelle: 'Tout' },
+    ...this.categories().map((c) => ({ valeur: c.nom, libelle: c.nom })),
+  ]);
 
   // Filtres choisis par l'utilisateur
-  recherche = new FormControl('', { nonNullable: true });
+  texte = signal('');
   categorie = signal('');
   tri = signal<Tri>('');
   page = signal(0);
-
-  // Le texte n'est pris en compte que 300 ms après la dernière frappe
-  private texte = toSignal(
-    this.recherche.valueChanges.pipe(
-      debounceTime(300),
-      distinctUntilChanged(),
-      tap(() => this.page.set(0))
-    ),
-    { initialValue: '' }
-  );
 
   // Dès qu'un filtre change, on rappelle l'API (switchMap annule la requête précédente)
   private filtres = computed(() => ({
@@ -54,7 +48,12 @@ export class Catalogue {
   );
 
   nbPages = computed(() => Math.ceil(this.resultat().total / PAR_PAGE));
-  pages = computed(() => Array.from({ length: this.nbPages() }, (_, i) => i));
+
+  // Changer un filtre ramène à la première page
+  rechercher(texte: string): void {
+    this.texte.set(texte);
+    this.page.set(0);
+  }
 
   choisirCategorie(nom: string): void {
     this.categorie.set(nom);

@@ -32,7 +32,7 @@
       </div>
 
       @if (form.controls.image.value) {
-        <img class="apercu" [src]="imagesUrl + '/' + form.controls.image.value" alt="Aperçu" />
+        <img class="apercu" [src]="form.controls.image.value | imageUrl" alt="Aperçu" />
       }
     </div>
 

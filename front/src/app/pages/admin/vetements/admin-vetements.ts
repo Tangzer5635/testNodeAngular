@@ -1,40 +1,31 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { debounceTime, distinctUntilChanged, switchMap, tap } from 'rxjs';
+import { switchMap } from 'rxjs';
 import { VetementService } from '../../../services/vetement';
 import { Vetement } from '../../../models/vetement';
-import { environment } from '../../../../environments/environment';
+import { ImageUrlPipe } from '../../../pipes/image-url';
+import { BarreRecherche } from '../../../components/barre-recherche/barre-recherche';
+import { Pagination } from '../../../components/pagination/pagination';
 
 const PAR_PAGE = 20;
 
 @Component({
   selector: 'app-admin-vetements',
-  imports: [CurrencyPipe, ReactiveFormsModule, RouterLink],
+  imports: [CurrencyPipe, RouterLink, ImageUrlPipe, BarreRecherche, Pagination],
   templateUrl: './admin-vetements.html',
   styleUrl: './admin-vetements.scss',
 })
 export class AdminVetements {
   private vetementService = inject(VetementService);
 
-  imagesUrl = environment.imagesUrl;
-  recherche = new FormControl('', { nonNullable: true });
+  texte = signal('');
   page = signal(0);
   erreur = signal('');
 
   // Incrémenté après une suppression pour recharger la liste
   private version = signal(0);
-
-  private texte = toSignal(
-    this.recherche.valueChanges.pipe(
-      debounceTime(300),
-      distinctUntilChanged(),
-      tap(() => this.page.set(0))
-    ),
-    { initialValue: '' }
-  );
 
   private filtres = computed(() => ({
     recherche: this.texte(),
@@ -50,7 +41,12 @@ export class AdminVetements {
     { initialValue: { vetements: [], total: 0 } }
   );
 
-  nbPages = computed(() => Math.max(1, Math.ceil(this.resultat().total / PAR_PAGE)));
+  nbPages = computed(() => Math.ceil(this.resultat().total / PAR_PAGE));
+
+  rechercher(texte: string): void {
+    this.texte.set(texte);
+    this.page.set(0);
+  }
 
   stockTotal(v: Vetement): number {
     return v.stocks.reduce((total, s) => total + s.quantite, 0);

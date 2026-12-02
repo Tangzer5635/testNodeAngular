@@ -6,7 +6,7 @@
   gap: $espace-m;
   margin-bottom: $espace-m;
 
-  input { flex: 0 1 320px; }
+  .recherche { flex: 0 1 320px; }
 }
 
 .miniature {
@@ -22,12 +22,4 @@
   display: flex;
   gap: $espace-s;
   justify-content: flex-end;
-}
-
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: $espace-m;
-  margin-top: $espace-l;
 }

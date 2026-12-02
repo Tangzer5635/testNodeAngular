@@ -1,0 +1,6 @@
+<a class="carte" [routerLink]="['/vetements', vetement().id]">
+  <img [src]="vetement().image | imageUrl" [alt]="vetement().nom" />
+  <span class="etiquette">{{ vetement().categorie.nom }}</span>
+  <h2>{{ vetement().nom }}</h2>
+  <span class="prix">{{ vetement().prix | currency: 'EUR' }}</span>
+</a>

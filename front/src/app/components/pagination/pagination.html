@@ -1,0 +1,27 @@
+@if (nbPages() > 1) {
+  <nav class="pagination">
+    <button class="contour" [disabled]="page() === 0" (click)="aller(0)">« Premier</button>
+    <button class="contour" [disabled]="page() === 0" (click)="aller(page() - 1)">‹</button>
+
+    @for (p of numeros(); track p) {
+      <button class="contour" [class.active]="p === page()" (click)="aller(p)">{{ p + 1 }}</button>
+    }
+
+    <button class="contour" [disabled]="page() === nbPages() - 1" (click)="aller(page() + 1)">›</button>
+    <button class="contour" [disabled]="page() === nbPages() - 1" (click)="aller(nbPages() - 1)">Dernier »</button>
+
+    <span class="aller-a">
+      Page
+      <input
+        #champ
+        type="number"
+        min="1"
+        [max]="nbPages()"
+        [value]="page() + 1"
+        (keydown.enter)="allerSaisie(champ)"
+      />
+      / {{ nbPages() }}
+      <button class="contour" (click)="allerSaisie(champ)">OK</button>
+    </span>
+  </nav>
+}

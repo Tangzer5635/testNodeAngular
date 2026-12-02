@@ -1,0 +1,23 @@
+<article>
+  <div class="entete">
+    <strong>Commande n°{{ commande().id }}</strong>
+    @if (afficherClient()) {
+      <span>{{ commande().utilisateur?.nom }} ({{ commande().utilisateur?.email }})</span>
+    }
+    <span class="etiquette">{{ commande().creeLe | date: 'd MMMM y, HH:mm' }}</span>
+    <app-statut-commande [statut]="commande().statut" />
+  </div>
+
+  <ul>
+    @for (l of commande().lignes; track l.id) {
+      <li>{{ l.quantite }} × {{ l.nom }} ({{ l.taille }}) — {{ l.prixUnitaire | currency: 'EUR' }}</li>
+    }
+  </ul>
+
+  <div class="pied">
+    <span class="etiquette">Livraison : {{ commande().adresse }}</span>
+    <span class="prix">Total : {{ commande().total | currency: 'EUR' }}</span>
+  </div>
+
+  <ng-content />
+</article>

@@ -1,0 +1,9 @@
+@for (o of options(); track o.valeur) {
+  <button
+    class="contour"
+    [class.active]="o.valeur === valeur()"
+    [disabled]="o.desactive"
+    (click)="valeurChange.emit(o.valeur)">
+    {{ o.libelle }}
+  </button>
+}

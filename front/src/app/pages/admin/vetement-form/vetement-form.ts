@@ -5,12 +5,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { VetementService } from '../../../services/vetement';
 import { CategorieService } from '../../../services/categorie';
 import { VetementSaisie } from '../../../models/vetement';
-import { environment } from '../../../../environments/environment';
+import { ImageUrlPipe } from '../../../pipes/image-url';
 
 // Sert à la fois pour créer (/admin/vetements/nouveau) et modifier (/admin/vetements/12)
 @Component({
   selector: 'app-vetement-form',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, ImageUrlPipe],
   templateUrl: './vetement-form.html',
   styleUrl: './vetement-form.scss',
 })
@@ -22,7 +22,6 @@ export class VetementForm {
   // null si on crée un nouveau vêtement ("nouveau" n'est pas un nombre)
   id = Number(inject(ActivatedRoute).snapshot.paramMap.get('id')) || null;
 
-  imagesUrl = environment.imagesUrl;
   categories = toSignal(inject(CategorieService).getAll(), { initialValue: [] });
   charge = signal(false);
   envoiImage = signal(false);

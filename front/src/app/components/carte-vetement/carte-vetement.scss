@@ -1,0 +1,18 @@
+@use 'variables' as *;
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+
+  img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: $rayon;
+    margin-bottom: $espace-s;
+  }
+
+  h2 { font-size: 1rem; font-weight: 500; margin: 0; }
+  &:hover h2 { text-decoration: underline; }
+}

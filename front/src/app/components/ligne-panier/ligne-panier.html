@@ -1,0 +1,11 @@
+<img [src]="ligne().image | imageUrl" [alt]="ligne().nom" />
+<div class="details">
+  <strong>{{ ligne().nom }}</strong>
+  <span class="etiquette">Taille {{ ligne().taille }}</span>
+</div>
+<app-selecteur-quantite
+  [quantite]="ligne().quantite"
+  [max]="ligne().stockMax"
+  (changer)="panier.changerQuantite(ligne(), $event)" />
+<span class="prix">{{ ligne().prix * ligne().quantite | currency: 'EUR' }}</span>
+<button class="lien" (click)="panier.retirer(ligne())">Retirer</button>

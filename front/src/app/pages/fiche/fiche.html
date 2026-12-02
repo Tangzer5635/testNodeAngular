@@ -3,7 +3,7 @@
 
   @if (vetement(); as v) {
     <div class="fiche">
-      <img [src]="imagesUrl + '/' + v.image" [alt]="v.nom" />
+      <img [src]="v.image | imageUrl" [alt]="v.nom" />
 
       <div class="infos">
         <span class="etiquette">{{ v.categorie.nom }}</span>
@@ -14,17 +14,11 @@
         }
 
         <h3>Taille</h3>
-        <div class="tailles">
-          @for (s of v.stocks; track s.id) {
-            <button
-              class="contour"
-              [class.choisie]="tailleChoisie() === s.taille"
-              [disabled]="s.quantite === 0"
-              (click)="choisirTaille(s.taille)">
-              {{ s.taille }}
-            </button>
-          }
-        </div>
+        <app-selecteur
+          class="tailles"
+          [options]="optionsTailles()"
+          [valeur]="tailleChoisie()"
+          (valeurChange)="choisirTaille($event)" />
 
         <button class="ajouter" [disabled]="!tailleChoisie()" (click)="ajouter(v)">Ajouter au panier</button>
 

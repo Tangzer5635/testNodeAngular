@@ -91,23 +91,6 @@ label {
 
 .erreur { color: $danger; margin: 0; }
 
-// Grille de vêtements
-.grille {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: $espace-l;
-}
-
-.carte {
-  display: block;
-  text-decoration: none;
-
-  img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: $rayon; }
-  .infos { padding: $espace-s 0; }
-  h2 { font-size: 1rem; font-weight: 500; margin: 0; }
-  &:hover h2 { text-decoration: underline; }
-}
-
 .etiquette { font-size: 0.85rem; color: $texte-doux; }
 .prix { font-weight: 600; }
 
@@ -123,34 +106,4 @@ table {
     vertical-align: middle;
   }
   th { color: $texte-doux; font-weight: 500; font-size: 0.9rem; }
-}
-
-// Bloc commande (mes commandes + admin)
-.commande {
-  padding: $espace-m;
-  margin-bottom: $espace-m;
-  background: $surface;
-  border: 1px solid $bordure;
-  border-radius: $rayon;
-
-  .entete-commande, .pied-commande {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $espace-m;
-    align-items: center;
-  }
-  .pied-commande { justify-content: space-between; }
-  ul { margin: $espace-s 0; padding-left: $espace-l; }
-}
-
-// Statut d'une commande
-.statut {
-  display: inline-block;
-  padding: 2px $espace-s;
-  border-radius: $rayon;
-  font-size: 0.8rem;
-
-  &.en_attente { color: $attente; background: rgba($attente, 0.15); }
-  &.expediee { color: $succes; background: rgba($succes, 0.15); }
-  &.annulee { color: $danger; background: rgba($danger, 0.15); }
 }

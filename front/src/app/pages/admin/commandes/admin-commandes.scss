@@ -1,12 +1,6 @@
 @use 'variables' as *;
 
-.filtres {
-  display: flex;
-  gap: $espace-s;
-  margin-bottom: $espace-l;
-
-  .active { background: $accent; border-color: $accent; color: #fff; }
-}
+.filtres { margin-bottom: $espace-l; }
 
 .actions {
   display: flex;

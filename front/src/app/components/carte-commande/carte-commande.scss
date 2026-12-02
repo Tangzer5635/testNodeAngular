@@ -1,0 +1,20 @@
+@use 'variables' as *;
+
+article {
+  padding: $espace-m;
+  margin-bottom: $espace-m;
+  background: $surface;
+  border: 1px solid $bordure;
+  border-radius: $rayon;
+}
+
+.entete, .pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $espace-m;
+  align-items: center;
+}
+
+.pied { justify-content: space-between; }
+
+ul { margin: $espace-s 0; padding-left: $espace-l; }

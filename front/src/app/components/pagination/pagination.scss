@@ -1,0 +1,23 @@
+@use 'variables' as *;
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: $espace-s;
+  margin-top: $espace-xl;
+
+  button { min-width: 2.5rem; padding: $espace-s; }
+  .active { background: $accent; border-color: $accent; color: #fff; }
+}
+
+.aller-a {
+  display: flex;
+  align-items: center;
+  gap: $espace-s;
+  margin-left: $espace-m;
+  color: $texte-doux;
+
+  input { width: 4.5rem; color: $texte; }
+}
