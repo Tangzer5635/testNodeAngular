@@ -7,14 +7,13 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "node --test --test-concurrency=1",
-    "test:bdd": "node --env-file .env.test --test --test-concurrency=1",
     "start": "node --env-file .env index.js",
-    "dev": "node --env-file .env --watch index.js ",
+    "dev": "node --env-file .env --watch index.js",
+    "db:push": "prisma db push",
+    "seed": "node --env-file .env prisma/seed.js",
     "creer-admin": "node --env-file .env scripts/creer-admin.js",
-    "seed": "node --env-file .env scripts/seed.js",
-    "postinstall": "prisma generate",
-    "studio": "prisma studio"
+    "studio": "prisma studio",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
@@ -22,12 +21,8 @@
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "express": "^5.3.0",
-    "express-rate-limit": "^8.7.5",
     "jsonwebtoken": "^9.0.3",
-    "multer": "^2.5.0",
-    "pg": "^8.23.1"
-  },
-  "devDependencies": {
+    "pg": "^8.23.1",
     "prisma": "^7.10.1"
   },
   "overrides": {

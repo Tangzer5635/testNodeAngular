@@ -1,5 +1,3 @@
 .env
 node_modules
-uploads
-.env.test
 back/src/generated/

@@ -1,12 +1,14 @@
 import * as authService from '../services/auth.service.js';
 
-export const login = async (req, res) => {
-  const { email, motDePasse } = req.body ?? {};
-  const resultat = await authService.connexion(email, motDePasse);
-  res.json(resultat);
+export const inscription = async (req, res) => {
+  res.status(201).json(await authService.inscription(req.body));
 };
 
-export const inscription = async (req, res) => {
-  const resultat = await authService.inscription(req.body);
-  res.status(201).json(resultat);
+export const login = async (req, res) => {
+  res.json(await authService.connexion(req.body));
+};
+
+export const logout = async (req, res) => {
+  await authService.deconnexion(req.utilisateur.jti);
+  res.status(204).end();
 };
