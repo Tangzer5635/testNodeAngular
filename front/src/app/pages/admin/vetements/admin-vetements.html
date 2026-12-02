@@ -1,5 +1,5 @@
 <div class="barre">
-  <input type="search" placeholder="Rechercher…" [formControl]="recherche" />
+  <app-barre-recherche class="recherche" (recherche)="rechercher($event)" />
   <button routerLink="nouveau">Nouveau vêtement</button>
 </div>
 
@@ -21,7 +21,7 @@
   <tbody>
     @for (v of resultat().vetements; track v.id) {
       <tr>
-        <td><img class="miniature" [src]="imagesUrl + '/' + v.image" [alt]="v.nom" /></td>
+        <td><img class="miniature" [src]="v.image | imageUrl" [alt]="v.nom" /></td>
         <td>{{ v.nom }}</td>
         <td>{{ v.categorie.nom }}</td>
         <td>{{ v.prix | currency: 'EUR' }}</td>
@@ -37,8 +37,6 @@
   </tbody>
 </table>
 
-<div class="pagination">
-  <button class="contour" [disabled]="page() === 0" (click)="page.set(page() - 1)">Précédent</button>
-  <span>Page {{ page() + 1 }} / {{ nbPages() }} ({{ resultat().total }} vêtements)</span>
-  <button class="contour" [disabled]="page() >= nbPages() - 1" (click)="page.set(page() + 1)">Suivant</button>
-</div>
+<p class="etiquette">{{ resultat().total }} vêtements</p>
+
+<app-pagination [page]="page()" [nbPages]="nbPages()" (pageChange)="page.set($event)" />

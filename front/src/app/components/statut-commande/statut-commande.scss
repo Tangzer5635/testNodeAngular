@@ -1,0 +1,12 @@
+@use 'variables' as *;
+
+span {
+  display: inline-block;
+  padding: 2px $espace-s;
+  border-radius: $rayon;
+  font-size: 0.8rem;
+}
+
+.en_attente { color: $attente; background: rgba($attente, 0.15); }
+.expediee { color: $succes; background: rgba($succes, 0.15); }
+.annulee { color: $danger; background: rgba($danger, 0.15); }

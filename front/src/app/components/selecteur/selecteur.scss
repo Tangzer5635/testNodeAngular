@@ -1,0 +1,11 @@
+@use 'variables' as *;
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $espace-s;
+}
+
+button { min-width: 3rem; }
+.active { background: $accent; border-color: $accent; color: #fff; }
+button:disabled { text-decoration: line-through; }

@@ -5,7 +5,6 @@
   flex-wrap: wrap;
   gap: $espace-m;
   align-items: center;
-  justify-content: space-between;
   margin-bottom: $espace-m;
 }
 
@@ -14,25 +13,8 @@
   max-width: 400px;
 }
 
-.categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $espace-s;
-}
-
-// Bouton sélectionné (catégorie ou page)
-.categories .active,
-.pagination .active {
-  background: $accent;
-  border-color: $accent;
-  color: #fff;
-}
-
-.pagination {
-  display: flex;
-  justify-content: center;
-  gap: $espace-s;
-  margin-top: $espace-xl;
-
-  button { min-width: 2.5rem; padding: $espace-s; }
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: $espace-l;
 }

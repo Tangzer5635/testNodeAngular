@@ -1,22 +1,26 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { CommandeService } from '../../../services/commande';
 import { Commande, LIBELLES_STATUT, Statut } from '../../../models/commande';
+import { CarteCommande } from '../../../components/carte-commande/carte-commande';
+import { Option, Selecteur } from '../../../components/selecteur/selecteur';
 
 @Component({
   selector: 'app-admin-commandes',
-  imports: [CurrencyPipe, DatePipe],
+  imports: [CarteCommande, Selecteur],
   templateUrl: './admin-commandes.html',
   styleUrl: './admin-commandes.scss',
 })
 export class AdminCommandes {
   private commandeService = inject(CommandeService);
 
-  libelles = LIBELLES_STATUT;
-  statuts = Object.keys(LIBELLES_STATUT) as Statut[];
-  filtre = signal<Statut | ''>('');
+  // « Toutes » puis un bouton par statut
+  optionsStatut: Option[] = [
+    { valeur: '', libelle: 'Toutes' },
+    ...Object.entries(LIBELLES_STATUT).map(([valeur, libelle]) => ({ valeur, libelle })),
+  ];
+  filtre = signal('');
   erreur = signal('');
 
   // Incrémenté après un changement de statut pour recharger la liste

@@ -5,11 +5,11 @@ import { Router, RouterLink } from '@angular/router';
 import { PanierService } from '../../services/panier';
 import { CommandeService } from '../../services/commande';
 import { AuthService } from '../../services/auth';
-import { environment } from '../../../environments/environment';
+import { LignePanier } from '../../components/ligne-panier/ligne-panier';
 
 @Component({
   selector: 'app-panier',
-  imports: [CurrencyPipe, ReactiveFormsModule, RouterLink],
+  imports: [CurrencyPipe, ReactiveFormsModule, RouterLink, LignePanier],
   templateUrl: './panier.html',
   styleUrl: './panier.scss',
 })
@@ -19,7 +19,6 @@ export class Panier {
   private commandeService = inject(CommandeService);
   private router = inject(Router);
 
-  imagesUrl = environment.imagesUrl;
   adresse = new FormControl('', { nonNullable: true, validators: Validators.required });
   erreur = signal('');
 

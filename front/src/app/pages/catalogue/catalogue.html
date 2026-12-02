@@ -2,49 +2,27 @@
   <h1>Catalogue</h1>
 
   <div class="filtres">
-    <input type="search" class="recherche" placeholder="Rechercher un vêtement…" [formControl]="recherche" />
+    <app-barre-recherche class="recherche" placeholder="Rechercher un vêtement…" (recherche)="rechercher($event)" />
 
-    <select class="tri" [value]="tri()" (change)="choisirTri($any($event.target).value)">
+    <select [value]="tri()" (change)="choisirTri($any($event.target).value)">
       <option value="">Par défaut</option>
       <option value="nouveautes">Nouveautés</option>
       <option value="prix-asc">Prix croissant</option>
       <option value="prix-desc">Prix décroissant</option>
     </select>
 
-    <div class="categories">
-      <button class="contour" [class.active]="categorie() === ''" (click)="choisirCategorie('')">Tout</button>
-      @for (c of categories(); track c.id) {
-        <button class="contour" [class.active]="categorie() === c.nom" (click)="choisirCategorie(c.nom)">
-          {{ c.nom }}
-        </button>
-      }
-    </div>
+    <app-selecteur [options]="optionsCategories()" [valeur]="categorie()" (valeurChange)="choisirCategorie($event)" />
   </div>
 
   <p class="etiquette">{{ resultat().total }} pièce{{ resultat().total > 1 ? 's' : '' }}</p>
 
   <div class="grille">
     @for (v of resultat().vetements; track v.id) {
-      <a class="carte" [routerLink]="['/vetements', v.id]">
-        <img [src]="imagesUrl + '/' + v.image" [alt]="v.nom" />
-        <div class="infos">
-          <span class="etiquette">{{ v.categorie.nom }}</span>
-          <h2>{{ v.nom }}</h2>
-          <span class="prix">{{ v.prix | currency: 'EUR' }}</span>
-        </div>
-      </a>
+      <app-carte-vetement [vetement]="v" />
     } @empty {
       <p>Aucun vêtement ne correspond.</p>
     }
   </div>
 
-  @if (nbPages() > 1) {
-    <nav class="pagination">
-      <button class="contour" [disabled]="page() === 0" (click)="allerA(page() - 1)">←</button>
-      @for (p of pages(); track p) {
-        <button class="contour" [class.active]="p === page()" (click)="allerA(p)">{{ p + 1 }}</button>
-      }
-      <button class="contour" [disabled]="page() === nbPages() - 1" (click)="allerA(page() + 1)">→</button>
-    </nav>
-  }
+  <app-pagination [page]="page()" [nbPages]="nbPages()" (pageChange)="allerA($event)" />
 </div>

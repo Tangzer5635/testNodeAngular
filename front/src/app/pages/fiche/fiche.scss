@@ -25,14 +25,6 @@
 .prix { font-size: 1.4rem; margin: 0; }
 .description { color: $texte-doux; }
 
-.tailles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $espace-s;
-  margin-bottom: $espace-l;
-
-  button { min-width: 3rem; }
-  .choisie { background: $accent; border-color: $accent; color: #fff; }
-}
+.tailles { margin-bottom: $espace-l; }
 
 .confirmation { color: $succes; }
