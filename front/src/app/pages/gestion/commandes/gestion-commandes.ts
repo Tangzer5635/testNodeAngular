@@ -7,12 +7,12 @@ import { CarteCommande } from '../../../components/carte-commande/carte-commande
 import { Option, Selecteur } from '../../../components/selecteur/selecteur';
 
 @Component({
-  selector: 'app-admin-commandes',
+  selector: 'app-gestion-commandes',
   imports: [CarteCommande, Selecteur],
-  templateUrl: './admin-commandes.html',
-  styleUrl: './admin-commandes.scss',
+  templateUrl: './gestion-commandes.html',
+  styleUrl: './gestion-commandes.scss',
 })
-export class AdminCommandes {
+export class GestionCommandes {
   private commandeService = inject(CommandeService);
 
   // « Toutes » puis un bouton par statut

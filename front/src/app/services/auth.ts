@@ -4,11 +4,13 @@ import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
 
+export type Role = 'client' | 'vip' | 'gestionnaire' | 'admin';
+
 export interface Utilisateur {
   sub: number;
   email: string;
   nom: string;
-  role: 'admin' | 'client';
+  role: Role;
   exp: number;
 }
 
@@ -36,6 +38,8 @@ export class AuthService {
 
   estConnecte = computed(() => this.utilisateur() !== null);
   estAdmin = computed(() => this.utilisateur()?.role === 'admin');
+  estGestionnaire = computed(() => this.utilisateur()?.role === 'gestionnaire');
+  estVip = computed(() => this.utilisateur()?.role === 'vip');
 
   login(email: string, motDePasse: string): Observable<ReponseToken> {
     return this.http

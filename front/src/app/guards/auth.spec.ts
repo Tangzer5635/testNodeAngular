@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree, provideRouter } from '@angular/router';
-import { adminGuard, connecteGuard } from './auth';
+import { connecteGuard, roleGuard } from './auth';
 import { AuthService } from '../services/auth';
 import { jetonDe } from '../testing/faux-jeton';
 
@@ -30,14 +30,29 @@ describe('guards', () => {
     expect(executer(connecteGuard)).toBe(true);
   });
 
-  it("adminGuard renvoie un client vers l'accueil", () => {
+  it("roleGuard('admin') renvoie un client vers l'accueil", () => {
     auth.token.set(jetonDe('client'));
-    const resultat = executer(adminGuard) as UrlTree;
+    const resultat = executer(roleGuard('admin')) as UrlTree;
     expect(router.serializeUrl(resultat)).toBe('/');
   });
 
-  it('adminGuard laisse passer un admin', () => {
+  it("roleGuard('admin') renvoie un gestionnaire vers l'accueil", () => {
+    auth.token.set(jetonDe('gestionnaire'));
+    const resultat = executer(roleGuard('admin')) as UrlTree;
+    expect(router.serializeUrl(resultat)).toBe('/');
+  });
+
+  it("roleGuard renvoie un visiteur non connecté vers l'accueil", () => {
+    const resultat = executer(roleGuard('vip')) as UrlTree;
+    expect(router.serializeUrl(resultat)).toBe('/');
+  });
+
+  it('roleGuard laisse passer le bon rôle', () => {
     auth.token.set(jetonDe('admin'));
-    expect(executer(adminGuard)).toBe(true);
+    expect(executer(roleGuard('admin'))).toBe(true);
+    auth.token.set(jetonDe('gestionnaire'));
+    expect(executer(roleGuard('gestionnaire'))).toBe(true);
+    auth.token.set(jetonDe('vip'));
+    expect(executer(roleGuard('vip'))).toBe(true);
   });
 });

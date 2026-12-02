@@ -7,7 +7,7 @@ import { CategorieService } from '../../../services/categorie';
 import { VetementSaisie } from '../../../models/vetement';
 import { ImageUrlPipe } from '../../../pipes/image-url';
 
-// Sert à la fois pour créer (/admin/vetements/nouveau) et modifier (/admin/vetements/12)
+// Sert à la fois pour créer (/gestion/vetements/nouveau) et modifier (/gestion/vetements/12)
 @Component({
   selector: 'app-vetement-form',
   imports: [ReactiveFormsModule, RouterLink, ImageUrlPipe],
@@ -101,7 +101,7 @@ export class VetementForm {
       : this.vetementService.create(vetement);
 
     requete.subscribe({
-      next: () => this.router.navigate(['/admin/vetements']),
+      next: () => this.router.navigate(['/gestion/vetements']),
       error: (e) => this.erreur.set(e.error?.message ?? 'Enregistrement impossible'),
     });
   }
