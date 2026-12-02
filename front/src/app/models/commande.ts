@@ -16,3 +16,12 @@ export interface Commande {
   lignes: LigneCommande[];
   utilisateur?: { nom: string; email: string };
 }
+
+export type Statut = Commande['statut'];
+
+// Texte affiché pour chaque statut
+export const LIBELLES_STATUT: Record<Statut, string> = {
+  en_attente: 'En attente',
+  expediee: 'Expédiée',
+  annulee: 'Annulée',
+};

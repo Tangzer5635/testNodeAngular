@@ -30,3 +30,13 @@ export interface FiltresVetements {
     limit:number;
     offset:number;
 }
+
+// Ce qu'on envoie à l'API pour créer ou modifier un vêtement
+export interface VetementSaisie {
+    nom:string;
+    description:string|null;
+    prix:number;
+    image:string|null;
+    categorie:string;
+    tailles:{ taille:string; stock:number }[];
+}

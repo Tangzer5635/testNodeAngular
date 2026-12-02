@@ -1,13 +1,8 @@
 @use 'variables' as *;
 
-h1 {
-  font-size: clamp(2.5rem, 6vw, 5rem);
-  span { color: $accent; }
-}
-
 .contenu {
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: 1fr 320px;
   gap: $espace-xl;
   align-items: start;
 
@@ -16,37 +11,32 @@ h1 {
 
 .ligne {
   display: grid;
-  grid-template-columns: 80px 1fr auto auto;
+  grid-template-columns: 64px 1fr auto auto;
   gap: $espace-m;
   align-items: center;
   padding: $espace-m 0;
   border-bottom: 1px solid $bordure;
 
-  img { width: 80px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: $rayon; }
-  .details { display: flex; flex-direction: column; gap: $espace-xs; }
+  img { width: 64px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: $rayon; }
+  .details { display: flex; flex-direction: column; }
 }
 
 .recap {
-  position: sticky;
-  top: 130px;
   display: flex;
   flex-direction: column;
-  gap: $espace-l;
+  gap: $espace-m;
   padding: $espace-l;
   background: $surface;
   border: 1px solid $bordure;
   border-radius: $rayon;
 
-  h2 { font-size: 2rem; margin: 0; }
-  button { width: 100%; }
+  h2 { margin: 0; }
 }
 
 .total {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-
-  .prix { font-family: $police-titre; font-weight: 400; font-size: 2.2rem; }
+  font-size: 1.2rem;
 }
 
 .vide {
@@ -54,5 +44,4 @@ h1 {
   flex-direction: column;
   align-items: flex-start;
   gap: $espace-m;
-  padding: $espace-xl 0;
 }

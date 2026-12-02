@@ -1,0 +1,47 @@
+@use 'variables' as *;
+
+.colonnes {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: $espace-l;
+  align-items: start;
+}
+
+.champs {
+  display: flex;
+  flex-direction: column;
+  gap: $espace-m;
+  max-width: 500px;
+}
+
+.apercu {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: $rayon;
+}
+
+h3 { margin-top: $espace-l; }
+
+.tailles {
+  display: flex;
+  flex-direction: column;
+  gap: $espace-s;
+  margin-bottom: $espace-m;
+}
+
+.taille {
+  display: flex;
+  gap: $espace-s;
+  align-items: center;
+
+  input { width: 100px; }
+}
+
+.erreur { margin-top: $espace-m; }
+
+.actions {
+  display: flex;
+  gap: $espace-s;
+  margin-top: $espace-l;
+}

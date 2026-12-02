@@ -1,0 +1,52 @@
+<h2>{{ id ? 'Modifier le vêtement' : 'Nouveau vêtement' }}</h2>
+
+@if (!id || charge()) {
+  <form [formGroup]="form" (ngSubmit)="enregistrer()">
+    <div class="colonnes">
+      <div class="champs">
+        <label>Nom <input formControlName="nom" /></label>
+
+        <label>
+          Catégorie
+          <select formControlName="categorie">
+            <option value="" disabled>Choisir…</option>
+            @for (c of categories(); track c.id) {
+              <option [value]="c.nom">{{ c.nom }}</option>
+            }
+          </select>
+        </label>
+
+        <label>Prix (€) <input type="number" step="0.01" min="0" formControlName="prix" /></label>
+        <label>Image (fichier dans back/public/images) <input formControlName="image" placeholder="tshirt-blanc.jpg" /></label>
+        <label>Description <textarea rows="3" formControlName="description"></textarea></label>
+      </div>
+
+      @if (form.controls.image.value) {
+        <img class="apercu" [src]="imagesUrl + '/' + form.controls.image.value" alt="Aperçu" />
+      }
+    </div>
+
+    <h3>Tailles et stock</h3>
+    <div formArrayName="tailles" class="tailles">
+      @for (ligne of tailles.controls; track ligne; let i = $index) {
+        <div class="taille" [formGroupName]="i">
+          <input formControlName="taille" placeholder="Taille" />
+          <input type="number" min="0" formControlName="stock" />
+          <button type="button" class="lien" (click)="retirerTaille(i)">Retirer</button>
+        </div>
+      }
+    </div>
+    <button type="button" class="contour" (click)="ajouterTaille()">+ Ajouter une taille</button>
+
+    @if (erreur()) {
+      <p class="erreur">{{ erreur() }}</p>
+    }
+
+    <div class="actions">
+      <button type="submit" [disabled]="form.invalid">Enregistrer</button>
+      <button type="button" class="contour" routerLink="/admin/vetements">Annuler</button>
+    </div>
+  </form>
+} @else {
+  <p>Chargement…</p>
+}

@@ -1,0 +1,33 @@
+@use 'variables' as *;
+
+.barre {
+  display: flex;
+  justify-content: space-between;
+  gap: $espace-m;
+  margin-bottom: $espace-m;
+
+  input { flex: 0 1 320px; }
+}
+
+.miniature {
+  width: 40px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.rupture { color: $danger; }
+
+.actions {
+  display: flex;
+  gap: $espace-s;
+  justify-content: flex-end;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $espace-m;
+  margin-top: $espace-l;
+}

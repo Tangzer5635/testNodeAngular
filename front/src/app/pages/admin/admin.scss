@@ -1,0 +1,16 @@
+@use 'variables' as *;
+
+.onglets {
+  display: flex;
+  gap: $espace-l;
+  margin-bottom: $espace-l;
+  border-bottom: 1px solid $bordure;
+
+  a {
+    padding: $espace-s 0;
+    color: $texte-doux;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  a.actif { color: $texte; border-bottom-color: $accent; }
+}

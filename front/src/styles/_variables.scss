@@ -1,16 +1,17 @@
 // Couleurs
-$fond: #160b19;
-$surface: rgba(255, 255, 255, 0.04);
-$bordure: rgba(255, 255, 255, 0.12);
-$texte: #f7eefa;
-$texte-doux: rgba(247, 238, 250, 0.6);
-$accent: #ff2e9a;    // magenta
-$accent-2: #c6ff3d;  // vert acide
-$danger: #ff5c5c;
+$fond: #1d1420;
+$surface: #271b2b;
+$bordure: #3b2d40;
+$texte: #f2eaf4;
+$texte-doux: #a898ad;
+$accent: #c8358f;
+$accent-survol: #db4ba3;
+$danger: #e5484d;
+$succes: #4cb35e;
+$attente: #e0b13c;
 
-// Typographie
-$police-titre: 'Anton', Impact, sans-serif;
-$police: 'Space Grotesk', system-ui, sans-serif;
+// Texte
+$police: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 $taille-texte: 16px;
 
 // Espacements
@@ -18,9 +19,8 @@ $espace-xs: 0.25rem;
 $espace-s: 0.5rem;
 $espace-m: 1rem;
 $espace-l: 1.5rem;
-$espace-xl: 3rem;
+$espace-xl: 2.5rem;
 
 // Divers
-$rayon: 4px;
-$largeur-page: 1280px;
-$transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+$rayon: 6px;
+$largeur-page: 1200px;

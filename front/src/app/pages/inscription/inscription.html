@@ -1,19 +1,14 @@
-<section class="auth page">
-  <div>
-    <span class="etiquette">Nouveau compte</span>
-    <h1>Rejoins<br />la<br />bande<span>.</span></h1>
-  </div>
+<form class="formulaire" [formGroup]="form" (ngSubmit)="valider()">
+  <h1>Créer un compte</h1>
 
-  <form class="formulaire" [formGroup]="form" (ngSubmit)="valider()">
-    <label>Nom <input formControlName="nom" /></label>
-    <label>Email <input type="email" formControlName="email" /></label>
-    <label>Mot de passe (8 caractères min.) <input type="password" formControlName="motDePasse" /></label>
+  <label>Nom <input formControlName="nom" /></label>
+  <label>Email <input type="email" formControlName="email" /></label>
+  <label>Mot de passe (8 caractères minimum) <input type="password" formControlName="motDePasse" /></label>
 
-    @if (erreur()) {
-      <p class="erreur">{{ erreur() }}</p>
-    }
+  @if (erreur()) {
+    <p class="erreur">{{ erreur() }}</p>
+  }
 
-    <button type="submit" [disabled]="form.invalid">Créer mon compte →</button>
-    <p>Déjà un compte ? <a routerLink="/connexion">Se connecter</a></p>
-  </form>
-</section>
+  <button type="submit" [disabled]="form.invalid">Créer mon compte</button>
+  <p>Déjà un compte ? <a routerLink="/connexion">Se connecter</a></p>
+</form>

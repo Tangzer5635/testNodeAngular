@@ -1,8 +1,6 @@
-<section class="hero page">
-  <h1>Nouvelle<br /><span>collection</span></h1>
-</section>
-
 <div class="page">
+  <h1>Catalogue</h1>
+
   <div class="filtres">
     <input type="search" class="recherche" placeholder="Rechercher un vêtement…" [formControl]="recherche" />
 
@@ -16,18 +14,16 @@
     </div>
   </div>
 
-  <p class="compteur etiquette">{{ resultat().total }} pièce{{ resultat().total > 1 ? 's' : '' }}</p>
+  <p class="etiquette">{{ resultat().total }} pièce{{ resultat().total > 1 ? 's' : '' }}</p>
 
   <div class="grille">
-    @for (v of resultat().vetements; track v.id; let i = $index) {
-      <a class="carte" [routerLink]="['/vetements', v.id]" [style.--i]="i">
-        <div class="visuel">
-          <img [src]="imagesUrl + '/' + v.image" [alt]="v.nom" />
-          <span class="prix-badge">{{ v.prix | currency: 'EUR' }}</span>
-        </div>
+    @for (v of resultat().vetements; track v.id) {
+      <a class="carte" [routerLink]="['/vetements', v.id]">
+        <img [src]="imagesUrl + '/' + v.image" [alt]="v.nom" />
         <div class="infos">
           <span class="etiquette">{{ v.categorie.nom }}</span>
           <h2>{{ v.nom }}</h2>
+          <span class="prix">{{ v.prix | currency: 'EUR' }}</span>
         </div>
       </a>
     } @empty {

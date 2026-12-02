@@ -1,0 +1,15 @@
+@use 'variables' as *;
+
+.filtres {
+  display: flex;
+  gap: $espace-s;
+  margin-bottom: $espace-l;
+
+  .active { background: $accent; border-color: $accent; color: #fff; }
+}
+
+.actions {
+  display: flex;
+  gap: $espace-s;
+  margin-top: $espace-m;
+}
