@@ -8,7 +8,7 @@ import { VetementService } from '../../services/vetement';
 import { CategorieService } from '../../services/categorie';
 import { environment } from '../../../environments/environment';
 
-const PAR_PAGE = 6;
+const PAR_PAGE = 12;
 
 @Component({
   selector: 'app-catalogue',
