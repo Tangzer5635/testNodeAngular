@@ -6,7 +6,7 @@ API REST simple : **routes → controllers → services → Prisma**, authentifi
 back/
 ├── index.js                      démarre le serveur + la vérification des jetons toutes les 10 min
 ├── prisma/schema.prisma          les modèles (= les tables)
-├── prisma/seed.js                catégories + quelques vêtements
+├── prisma/seed.js                remet le catalogue à zéro (5 catégories × 15 vêtements, données dans prisma/catalogue.js)
 ├── scripts/creer-admin.js        crée (ou repasse en admin) un compte
 └── src/
     ├── app.js                    Express
@@ -33,7 +33,7 @@ back/
 ```bash
 cp .env.example .env                                   # choisir POSTGRES_PASSWORD et JWT_SECRET
 docker compose up -d --build                           # API sur http://localhost:3000
-docker compose exec back node prisma/seed.js           # données de départ
+docker compose exec back node prisma/seed.js           # catalogue de départ (efface les vêtements existants)
 docker compose exec back node scripts/creer-admin.js admin@boutique.fr MonMotDePasse
 ```
 
