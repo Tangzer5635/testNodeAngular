@@ -1,7 +1,11 @@
 import * as vetementService from '../services/vetement.service.js';
 
+// GET /api/vetements?recherche=jean&categorie=pantalons&limit=6&offset=0
 export const getAll = async (req, res) => {
-  res.json(await vetementService.getAll());
+  const { recherche, categorie } = req.query;
+  const limit = Math.min(Number(req.query.limit) || 6, 50);
+  const offset = Math.max(Number(req.query.offset) || 0, 0);
+  res.json(await vetementService.getAll({ recherche, categorie, limit, offset }));
 };
 
 export const getById = async (req, res) => {

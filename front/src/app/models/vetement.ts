@@ -17,3 +17,16 @@ export interface Vetement {
     categorie:Categorie;
     stocks:Stock[];
 }
+
+// Réponse paginée de GET /api/vetements
+export interface PageVetements {
+    vetements:Vetement[];
+    total:number;
+}
+
+export interface FiltresVetements {
+    recherche:string;
+    categorie:string;
+    limit:number;
+    offset:number;
+}

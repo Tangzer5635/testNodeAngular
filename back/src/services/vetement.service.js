@@ -21,7 +21,26 @@ const versDonnees = ({ nom, description, prix, image, categorie, tailles = [] } 
   };
 };
 
-export const getAll = () => prisma.vetement.findMany({ include: AVEC_DETAILS, orderBy: { id: 'asc' } });
+// recherche : texte dans le nom ou la description, categorie : nom de la catégorie
+// limit / offset : taille de la page et nombre d'éléments à sauter
+export const getAll = async ({ recherche, categorie, limit, offset }) => {
+  const where = {};
+  if (recherche) {
+    where.OR = [
+      { nom: { contains: recherche, mode: 'insensitive' } },
+      { description: { contains: recherche, mode: 'insensitive' } },
+    ];
+  }
+  if (categorie) {
+    where.categorie = { nom: categorie };
+  }
+
+  const [vetements, total] = await prisma.$transaction([
+    prisma.vetement.findMany({ where, include: AVEC_DETAILS, orderBy: { id: 'asc' }, take: limit, skip: offset }),
+    prisma.vetement.count({ where }),
+  ]);
+  return { vetements, total };
+};
 
 export const getById = async (id) => {
   const vetement = await prisma.vetement.findUnique({ where: { id }, include: AVEC_DETAILS });
