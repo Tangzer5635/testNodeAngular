@@ -21,8 +21,7 @@ const versDonnees = ({ nom, description, prix, image, categorie, tailles = [] } 
   };
 };
 
-// recherche : texte dans le nom ou la description, categorie : nom de la catégorie
-// limit / offset : taille de la page et nombre d'éléments à sauter
+// Recherche (nom ou description), filtre par catégorie, pagination limit/offset
 export const getAll = async ({ recherche, categorie, limit, offset }) => {
   const where = {};
   if (recherche) {
@@ -36,10 +35,11 @@ export const getAll = async ({ recherche, categorie, limit, offset }) => {
   }
 
   const [vetements, total] = await prisma.$transaction([
-    prisma.vetement.findMany({ where, include: AVEC_DETAILS, orderBy: { id: 'asc' }, take: limit, skip: offset }),
+    prisma.vetement.findMany({ where, include: AVEC_DETAILS, orderBy: { id: 'asc' }, skip: offset, take: limit }),
     prisma.vetement.count({ where }),
   ]);
-  return { vetements, total };
+
+  return { vetements, total, limit, offset };
 };
 
 export const getById = async (id) => {

@@ -67,7 +67,7 @@ Jeton : en-tête `Authorization: Bearer <jeton>`.
 | POST | `/api/auth/login` | `{ email, motDePasse }` → `{ token }` | non |
 | POST | `/api/auth/logout` | | oui |
 | GET | `/api/categories` | | non |
-| GET | `/api/vetements?recherche=&categorie=&limit=6&offset=0` | → `{ vetements, total }` (recherche dans le nom et la description, `limit` max 50) | non |
+| GET | `/api/vetements?recherche=&categorie=&limit=12&offset=0` | → `{ vetements, total, limit, offset }` (limit max 50) | non |
 | GET | `/api/vetements/:id` | | non |
 | POST | `/api/vetements` | `{ nom, description, prix, image, categorie, tailles: [{ taille, stock }] }` | admin |
 | PUT | `/api/vetements/:id` | idem | admin |
