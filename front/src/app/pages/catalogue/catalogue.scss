@@ -44,3 +44,41 @@
   font-weight: 700;
   transform: rotate(-4deg);
 }
+// Barre de recherche + filtres
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $espace-l;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $espace-l;
+}
+
+.recherche {
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $espace-s;
+}
+
+.compteur { margin: 0 0 $espace-l; }
+
+// Bouton sélectionné (catégorie ou page)
+.categories .active,
+.pagination .active {
+  background: $accent;
+  border-color: $accent;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: $espace-s;
+  margin-top: $espace-xl;
+
+  button { min-width: 3rem; padding: $espace-s; }
+}

@@ -1,9 +1,25 @@
 <section class="hero page">
   <h1>Nouvelle<br /><span>collection</span></h1>
 </section>
+
 <div class="page">
+  <div class="filtres">
+    <input type="search" class="recherche" placeholder="Rechercher un vêtement…" [formControl]="recherche" />
+
+    <div class="categories">
+      <button class="contour" [class.active]="categorie() === ''" (click)="choisirCategorie('')">Tout</button>
+      @for (c of categories(); track c.id) {
+        <button class="contour" [class.active]="categorie() === c.nom" (click)="choisirCategorie(c.nom)">
+          {{ c.nom }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <p class="compteur etiquette">{{ resultat().total }} pièce{{ resultat().total > 1 ? 's' : '' }}</p>
+
   <div class="grille">
-    @for (v of vetements(); track v.id; let i = $index) {
+    @for (v of resultat().vetements; track v.id; let i = $index) {
       <a class="carte" [routerLink]="['/vetements', v.id]" [style.--i]="i">
         <div class="visuel">
           <img [src]="imagesUrl + '/' + v.image" [alt]="v.nom" />
@@ -15,7 +31,17 @@
         </div>
       </a>
     } @empty {
-      <p>Aucun vêtement pour l'instant.</p>
+      <p>Aucun vêtement ne correspond.</p>
     }
   </div>
+
+  @if (nbPages() > 1) {
+    <nav class="pagination">
+      <button class="contour" [disabled]="page() === 0" (click)="allerA(page() - 1)">←</button>
+      @for (p of pages(); track p) {
+        <button class="contour" [class.active]="p === page()" (click)="allerA(p)">{{ p + 1 }}</button>
+      }
+      <button class="contour" [disabled]="page() === nbPages() - 1" (click)="allerA(page() + 1)">→</button>
+    </nav>
+  }
 </div>
