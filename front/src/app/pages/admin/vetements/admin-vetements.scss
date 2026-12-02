@@ -10,16 +10,20 @@
 }
 
 .miniature {
-  width: 40px;
+  width: 36px;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: 4px;
 }
 
-.rupture { color: $danger; }
+.nombre { text-align: right; white-space: nowrap; }
+.rupture { color: $danger; font-weight: 600; }
 
+// Le flex est sur une div : sur le <td> il casserait l'alignement du tableau
 .actions {
   display: flex;
   gap: $espace-s;
   justify-content: flex-end;
 }
+
+.etiquette { margin-top: $espace-m; }

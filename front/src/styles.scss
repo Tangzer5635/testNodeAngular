@@ -1,5 +1,8 @@
 @use 'variables' as *;
 
+// Les contrôles natifs (listes déroulantes, barres de défilement…) s'affichent en thème sombre
+:root { color-scheme: dark; }
+
 * { box-sizing: border-box; }
 
 body {
@@ -25,30 +28,39 @@ img { display: block; max-width: 100%; }
   padding: $espace-l;
 }
 
-// Boutons : plein par défaut, .contour, .lien et .danger pour les variantes
+// Contour visible au clavier (Tab) sur tous les éléments cliquables
+:focus-visible {
+  outline: 2px solid rgba($accent, 0.7);
+  outline-offset: 2px;
+}
+
+// Boutons : plein par défaut, .contour, .lien et .danger pour les variantes, .petit pour les tableaux
 button {
   font: inherit;
+  font-weight: 500;
   padding: $espace-s $espace-m;
   border: 1px solid $accent;
   border-radius: $rayon;
   background: $accent;
   color: #fff;
   cursor: pointer;
+  transition: background-color $transition, border-color $transition, color $transition;
 
   &:hover:not(:disabled) { background: $accent-survol; border-color: $accent-survol; }
-  &:disabled { opacity: 0.5; cursor: default; }
+  &:disabled { opacity: 0.45; cursor: default; }
 
   &.contour {
     background: transparent;
     border-color: $bordure;
     color: $texte;
-    &:hover:not(:disabled) { background: $surface; border-color: $bordure; }
+    &:hover:not(:disabled) { background: $surface-2; border-color: $accent; }
   }
 
   &.lien {
     background: none;
     border: none;
     padding: 0;
+    font-weight: 400;
     color: $texte-doux;
     text-decoration: underline;
     &:hover:not(:disabled) { background: none; color: $texte; }
@@ -56,21 +68,44 @@ button {
 
   &.danger {
     background: transparent;
-    border-color: $danger;
+    border-color: rgba($danger, 0.6);
     color: $danger;
     &:hover:not(:disabled) { background: $danger; border-color: $danger; color: #fff; }
   }
+
+  &.petit { padding: $espace-xs $espace-s; font-size: 0.85rem; }
 }
 
 // Champs
 input, select, textarea {
   font: inherit;
-  padding: $espace-s;
+  padding: $espace-s $espace-m;
   border: 1px solid $bordure;
   border-radius: $rayon;
-  background: $surface;
-  color: inherit;
-  &:focus { outline: none; border-color: $accent; }
+  background-color: $surface;
+  color: $texte;
+  transition: border-color $transition, box-shadow $transition;
+
+  &::placeholder { color: $texte-doux; opacity: 0.7; }
+  &:focus { outline: none; border-color: $accent; box-shadow: 0 0 0 3px rgba($accent, 0.2); }
+}
+
+// Pas de flèches natives (la « tache blanche ») sur les champs nombre
+input[type='number'] { appearance: textfield; }
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+// Liste déroulante avec notre propre flèche
+select {
+  appearance: none;
+  padding-right: 2.2rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23a898ad' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
 }
 
 label {
@@ -87,6 +122,14 @@ label {
   gap: $espace-m;
   max-width: 400px;
   margin: $espace-xl auto;
+  padding: $espace-l;
+  background: $surface;
+  border: 1px solid $bordure;
+  border-radius: $rayon;
+
+  h1 { margin-bottom: 0; }
+  p { margin: 0; }
+  input { background-color: $fond; }
 }
 
 .erreur { color: $danger; margin: 0; }
@@ -94,16 +137,37 @@ label {
 .etiquette { font-size: 0.85rem; color: $texte-doux; }
 .prix { font-weight: 600; }
 
-// Tableaux (admin)
+// Tableaux (admin) : à mettre dans un <div class="tableau"> pour avoir le cadre
+.tableau {
+  background: $surface;
+  border: 1px solid $bordure;
+  border-radius: $rayon;
+  overflow: hidden;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
 
   th, td {
     text-align: left;
-    padding: $espace-s;
+    padding: 0.6rem $espace-m;
     border-bottom: 1px solid $bordure;
     vertical-align: middle;
   }
-  th { color: $texte-doux; font-weight: 500; font-size: 0.9rem; }
+
+  th {
+    background: $surface-2;
+    color: $texte-doux;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  tbody tr {
+    transition: background-color $transition;
+    &:hover { background: $surface-2; }
+    &:last-child td { border-bottom: none; }
+  }
 }

@@ -8,7 +8,9 @@
   gap: $espace-s;
   margin-top: $espace-xl;
 
-  button { min-width: 2.5rem; padding: $espace-s; }
+  // Tous les contrôles à la même hauteur
+  button, input { height: 2.4rem; }
+  button { min-width: 2.4rem; padding: 0 $espace-s; }
   .active { background: $accent; border-color: $accent; color: #fff; }
 }
 
@@ -17,7 +19,9 @@
   align-items: center;
   gap: $espace-s;
   margin-left: $espace-m;
+  padding-left: $espace-m;
+  border-left: 1px solid $bordure;
   color: $texte-doux;
 
-  input { width: 4.5rem; color: $texte; }
+  input { width: 3.5rem; padding: 0; text-align: center; }
 }

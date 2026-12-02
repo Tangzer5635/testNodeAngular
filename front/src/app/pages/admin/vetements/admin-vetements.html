@@ -7,35 +7,39 @@
   <p class="erreur">{{ erreur() }}</p>
 }
 
-<table>
-  <thead>
-    <tr>
-      <th></th>
-      <th>Nom</th>
-      <th>Catégorie</th>
-      <th>Prix</th>
-      <th>Stock</th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (v of resultat().vetements; track v.id) {
+<div class="tableau">
+  <table>
+    <thead>
       <tr>
-        <td><img class="miniature" [src]="v.image | imageUrl" [alt]="v.nom" /></td>
-        <td>{{ v.nom }}</td>
-        <td>{{ v.categorie.nom }}</td>
-        <td>{{ v.prix | currency: 'EUR' }}</td>
-        <td [class.rupture]="stockTotal(v) === 0">{{ stockTotal(v) }}</td>
-        <td class="actions">
-          <button class="contour" [routerLink]="[v.id]">Modifier</button>
-          <button class="danger" (click)="supprimer(v)">Supprimer</button>
-        </td>
+        <th></th>
+        <th>Nom</th>
+        <th>Catégorie</th>
+        <th class="nombre">Prix</th>
+        <th class="nombre">Stock</th>
+        <th></th>
       </tr>
-    } @empty {
-      <tr><td colspan="6">Aucun vêtement.</td></tr>
-    }
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      @for (v of resultat().vetements; track v.id) {
+        <tr>
+          <td><img class="miniature" [src]="v.image | imageUrl" [alt]="v.nom" /></td>
+          <td>{{ v.nom }}</td>
+          <td>{{ v.categorie.nom }}</td>
+          <td class="nombre">{{ v.prix | currency: 'EUR' }}</td>
+          <td class="nombre" [class.rupture]="stockTotal(v) === 0">{{ stockTotal(v) }}</td>
+          <td>
+            <div class="actions">
+              <button class="contour petit" [routerLink]="[v.id]">Modifier</button>
+              <button class="danger petit" (click)="supprimer(v)">Supprimer</button>
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6">Aucun vêtement.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
 
 <p class="etiquette">{{ resultat().total }} vêtements</p>
 
