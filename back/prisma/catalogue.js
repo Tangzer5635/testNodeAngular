@@ -1,4 +1,4 @@
-// Données de départ du catalogue : 5 catégories × 15 vêtements.
+// Données de départ du catalogue : 5 catégories × 15 vêtements, plus la collection VIP.
 // [nom, prix, image, description]
 
 export const TAILLES = {
@@ -109,6 +109,19 @@ export const CATALOGUE = {
       ['Cargo Safari', 56.99, 'cargo-beige.jpg', 'Pour partir à l\'aventure… ou au supermarché.'],
       ['Jean Midnight', 58.99, 'jean-noir.jpg', 'Pour les sorties nocturnes en toute discrétion.'],
       ['Chino Tabac', 51.99, 'chino-marron.jpg', 'Élégant sans en faire trop.'],
+    ],
+  },
+
+  // Réservée aux membres VIP (voir CATEGORIE_VIP dans src/roles.js)
+  vip: {
+    tailles: 'haut',
+    vetements: [
+      ['Veste cuir Signature', 349.99, 'veste-cuir-camel.jpg', 'Édition limitée, numérotée. Le cuir camel dans sa version la plus fine.'],
+      ['Manteau Diplomate', 399.99, 'manteau-croise.jpg', 'Double boutonnage, doublure en soie. Pour les réunions au sommet.'],
+      ['Bomber Night Club', 229.99, 'bomber-marron.jpg', 'Le bomber qui ne fait pas la queue à l\'entrée.'],
+      ['Hoodie Coulisses', 149.99, 'hoodie-noir.jpg', 'Celui qu\'on porte backstage. Molleton japonais.'],
+      ['Pull Cachemire Gris', 259.99, 'pull-laine-gris.jpg', 'Cachemire pur. On ne le prête à personne.'],
+      ['Manteau Cognac Prestige', 379.99, 'manteau-cognac.jpg', 'Coupe sur mesure, boutons en corne véritable.'],
     ],
   },
 };

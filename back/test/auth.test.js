@@ -89,7 +89,7 @@ test('logout supprime la session du jeton', async () => {
   assert.deepEqual(prisma.session.deleteMany.mock.calls[0].arguments[0], { where: { id: SESSION } });
 });
 
-test('un client sur une route admin : 403', async () => {
+test('un client sur une route de gestion : 403', async () => {
   const { status } = await appeler('GET', '/api/commandes', { jeton: jetonDe('client') });
   assert.equal(status, 403);
 });

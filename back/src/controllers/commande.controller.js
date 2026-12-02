@@ -1,7 +1,7 @@
 import * as commandeService from '../services/commande.service.js';
 
 export const passer = async (req, res) => {
-  res.status(201).json(await commandeService.passer(req.utilisateur.sub, req.body));
+  res.status(201).json(await commandeService.passer(req.utilisateur.sub, req.utilisateur.role, req.body));
 };
 
 export const getMiennes = async (req, res) => {

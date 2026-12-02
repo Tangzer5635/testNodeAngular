@@ -1,5 +1,6 @@
 import prisma from '../config/prisma.js';
 import { HttpError } from '../HttpError.js';
+import { CATEGORIE_VIP, peutVoirVip } from '../roles.js';
 
 const AVEC_DETAILS = {
   categorie: true,
@@ -29,7 +30,10 @@ const TRIS = {
 };
 
 // Recherche (nom ou description), filtre par catégorie, tri, pagination limit/offset
-export const getAll = async ({ recherche, categorie, tri, limit, offset }) => {
+// Règles VIP :
+// - demander la catégorie vip sans en avoir le droit -> 403
+// - sans catégorie demandée, les articles VIP sont exclus (sauf pour le gestionnaire qui gère tout)
+export const getAll = async ({ recherche, categorie, tri, limit, offset, role }) => {
   const where = {};
   if (recherche) {
     where.OR = [
@@ -37,8 +41,13 @@ export const getAll = async ({ recherche, categorie, tri, limit, offset }) => {
       { description: { contains: recherche, mode: 'insensitive' } },
     ];
   }
+  if (categorie === CATEGORIE_VIP && !peutVoirVip(role)) {
+    throw new HttpError(403, 'Collection réservée aux membres VIP');
+  }
   if (categorie) {
     where.categorie = { nom: categorie };
+  } else if (role !== 'gestionnaire') {
+    where.categorie = { nom: { not: CATEGORIE_VIP } };
   }
 
   const orderBy = Object.hasOwn(TRIS, tri ?? '') ? TRIS[tri] : [{ id: 'asc' }];
@@ -51,9 +60,18 @@ export const getAll = async ({ recherche, categorie, tri, limit, offset }) => {
   return { vetements, total, limit, offset };
 };
 
-export const getById = async (id) => {
+const trouver = async (id) => {
   const vetement = await prisma.vetement.findUnique({ where: { id }, include: AVEC_DETAILS });
   if (!vetement) {
+    throw new HttpError(404, `Aucun vêtement avec l'id ${id}`);
+  }
+  return vetement;
+};
+
+// Un article VIP demandé sans le droit de le voir : 404, pour ne même pas révéler qu'il existe
+export const getById = async (id, role) => {
+  const vetement = await trouver(id);
+  if (vetement.categorie.nom === CATEGORIE_VIP && !peutVoirVip(role)) {
     throw new HttpError(404, `Aucun vêtement avec l'id ${id}`);
   }
   return vetement;
@@ -62,7 +80,7 @@ export const getById = async (id) => {
 export const create = (data) => prisma.vetement.create({ data: versDonnees(data), include: AVEC_DETAILS });
 
 export const update = async (id, data) => {
-  await getById(id);
+  await trouver(id);
   const donnees = versDonnees(data);
   return prisma.vetement.update({
     where: { id },
@@ -72,6 +90,6 @@ export const update = async (id, data) => {
 };
 
 export const remove = async (id) => {
-  await getById(id);
+  await trouver(id);
   await prisma.vetement.delete({ where: { id } });
 };

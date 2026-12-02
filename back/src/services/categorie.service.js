@@ -1,3 +1,9 @@
 import prisma from '../config/prisma.js';
+import { CATEGORIE_VIP } from '../roles.js';
 
-export const getAll = () => prisma.categorie.findMany({ orderBy: { nom: 'asc' } });
+// La catégorie VIP n'apparaît que pour le gestionnaire (menu du formulaire admin)
+export const getAll = (role) =>
+  prisma.categorie.findMany({
+    where: role === 'gestionnaire' ? {} : { nom: { not: CATEGORIE_VIP } },
+    orderBy: { nom: 'asc' },
+  });

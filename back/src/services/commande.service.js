@@ -1,10 +1,11 @@
 import prisma from '../config/prisma.js';
 import { HttpError } from '../HttpError.js';
+import { CATEGORIE_VIP, peutVoirVip } from '../roles.js';
 
 const STATUTS = ['en_attente', 'expediee', 'annulee'];
 
 // body : { adresse, lignes: [{ vetementId, taille, quantite }] }
-export const passer = async (utilisateurId, { adresse, lignes } = {}) => {
+export const passer = async (utilisateurId, role, { adresse, lignes } = {}) => {
   if (!adresse || !Array.isArray(lignes) || lignes.length === 0) {
     throw new HttpError(400, 'adresse et lignes sont obligatoires');
   }
@@ -24,9 +25,13 @@ export const passer = async (utilisateurId, { adresse, lignes } = {}) => {
         where: { vetementId, taille, quantite: { gte: quantite } },
         data: { quantite: { decrement: quantite } },
       });
-      const vetement = await tx.vetement.findUnique({ where: { id: vetementId } });
+      const vetement = await tx.vetement.findUnique({ where: { id: vetementId }, include: { categorie: true } });
       if (!vetement) {
         throw new HttpError(404, `Le vêtement ${vetementId} n'existe plus`);
+      }
+      // Si on lance une erreur ici, la transaction annule aussi la baisse de stock
+      if (vetement.categorie?.nom === CATEGORIE_VIP && !peutVoirVip(role)) {
+        throw new HttpError(403, `« ${vetement.nom} » est réservé aux membres VIP`);
       }
       if (count === 0) {
         throw new HttpError(409, `Plus assez de stock pour « ${vetement.nom} » en taille ${taille}`);
