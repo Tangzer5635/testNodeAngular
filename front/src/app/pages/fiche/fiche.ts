@@ -22,9 +22,17 @@ export class Fiche {
   panier = inject(PanierService);
   tailleChoisie = signal<string | null>(null);
   ajoute = signal(false);
+  stockAtteint = signal(false);
+
+  choisirTaille(taille: string): void {
+    this.tailleChoisie.set(taille);
+    this.ajoute.set(false);
+    this.stockAtteint.set(false);
+  }
 
   ajouter(v: Vetement): void {
-    this.panier.ajouter(v, this.tailleChoisie()!);
-    this.ajoute.set(true);
+    const ok = this.panier.ajouter(v, this.tailleChoisie()!);
+    this.ajoute.set(ok);
+    this.stockAtteint.set(!ok);
   }
 }

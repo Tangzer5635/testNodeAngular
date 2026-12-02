@@ -11,7 +11,7 @@
 
 .ligne {
   display: grid;
-  grid-template-columns: 64px 1fr auto auto;
+  grid-template-columns: 64px 1fr auto auto auto;
   gap: $espace-m;
   align-items: center;
   padding: $espace-m 0;
@@ -19,6 +19,15 @@
 
   img { width: 64px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: $rayon; }
   .details { display: flex; flex-direction: column; }
+}
+
+.quantite {
+  display: flex;
+  align-items: center;
+  gap: $espace-s;
+
+  button { width: 2rem; padding: $espace-xs 0; }
+  span { min-width: 1.5rem; text-align: center; }
 }
 
 .recap {

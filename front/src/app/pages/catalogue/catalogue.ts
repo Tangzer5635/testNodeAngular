@@ -7,6 +7,7 @@ import { debounceTime, distinctUntilChanged, switchMap, tap } from 'rxjs';
 import { VetementService } from '../../services/vetement';
 import { CategorieService } from '../../services/categorie';
 import { environment } from '../../../environments/environment';
+import { Tri } from '../../models/vetement';
 
 const PAR_PAGE = 12;
 
@@ -25,6 +26,7 @@ export class Catalogue {
   // Filtres choisis par l'utilisateur
   recherche = new FormControl('', { nonNullable: true });
   categorie = signal('');
+  tri = signal<Tri>('');
   page = signal(0);
 
   // Le texte n'est pris en compte que 300 ms après la dernière frappe
@@ -41,6 +43,7 @@ export class Catalogue {
   private filtres = computed(() => ({
     recherche: this.texte(),
     categorie: this.categorie(),
+    tri: this.tri(),
     limit: PAR_PAGE,
     offset: this.page() * PAR_PAGE,
   }));
@@ -55,6 +58,11 @@ export class Catalogue {
 
   choisirCategorie(nom: string): void {
     this.categorie.set(nom);
+    this.page.set(0);
+  }
+
+  choisirTri(tri: Tri): void {
+    this.tri.set(tri);
     this.page.set(0);
   }
 

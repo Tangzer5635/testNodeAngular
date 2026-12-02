@@ -24,9 +24,12 @@ export interface PageVetements {
     total:number;
 }
 
+export type Tri = '' | 'prix-asc' | 'prix-desc' | 'nouveautes';
+
 export interface FiltresVetements {
     recherche:string;
     categorie:string;
+    tri:Tri;
     limit:number;
     offset:number;
 }

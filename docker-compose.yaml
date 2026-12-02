@@ -30,9 +30,21 @@ services:
       JWT_EXPIRES_IN: 2h
     ports:
       - "3000:3000"
+    volumes:
+      # Les photos envoyées depuis l'admin survivent aux redémarrages
+      - images:/app/public/images
     depends_on:
       db:
         condition: service_healthy
 
+  front:
+    build: ./front
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    depends_on:
+      - back
+
 volumes:
   db_data:
+  images:

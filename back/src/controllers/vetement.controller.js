@@ -1,12 +1,17 @@
 import * as vetementService from '../services/vetement.service.js';
 
-// GET /api/vetements?recherche=jean&categorie=pantalons&limit=12&offset=0
+// Ignore un paramètre envoyé plusieurs fois (?tri=a&tri=b donne un tableau)
+const texte = (valeur) => (typeof valeur === 'string' ? valeur : undefined);
+
+// GET /api/vetements?recherche=jean&categorie=pantalons&tri=prix-asc&limit=12&offset=0
 export const getAll = async (req, res) => {
-  const { recherche, categorie } = req.query;
+  const recherche = texte(req.query.recherche);
+  const categorie = texte(req.query.categorie);
+  const tri = texte(req.query.tri);
   const limit = Math.min(Math.max(Number(req.query.limit) || 12, 1), 50);
   const offset = Math.max(Number(req.query.offset) || 0, 0);
 
-  res.json(await vetementService.getAll({ recherche, categorie, limit, offset }));
+  res.json(await vetementService.getAll({ recherche, categorie, tri, limit, offset }));
 };
 
 export const getById = async (req, res) => {

@@ -10,6 +10,8 @@ COPY prisma ./prisma
 RUN npm ci
 
 COPY . .
+# Le back doit pouvoir écrire les photos envoyées depuis l'admin
+RUN chown -R node:node public
 
 USER node
 

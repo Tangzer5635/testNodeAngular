@@ -21,8 +21,15 @@ const versDonnees = ({ nom, description, prix, image, categorie, tailles = [] } 
   };
 };
 
-// Recherche (nom ou description), filtre par catégorie, pagination limit/offset
-export const getAll = async ({ recherche, categorie, limit, offset }) => {
+// Ordre d'affichage selon le paramètre tri (l'id en second garde une pagination stable)
+const TRIS = {
+  'prix-asc': [{ prix: 'asc' }, { id: 'asc' }],
+  'prix-desc': [{ prix: 'desc' }, { id: 'asc' }],
+  nouveautes: [{ id: 'desc' }],
+};
+
+// Recherche (nom ou description), filtre par catégorie, tri, pagination limit/offset
+export const getAll = async ({ recherche, categorie, tri, limit, offset }) => {
   const where = {};
   if (recherche) {
     where.OR = [
@@ -34,8 +41,10 @@ export const getAll = async ({ recherche, categorie, limit, offset }) => {
     where.categorie = { nom: categorie };
   }
 
+  const orderBy = Object.hasOwn(TRIS, tri ?? '') ? TRIS[tri] : [{ id: 'asc' }];
+
   const [vetements, total] = await prisma.$transaction([
-    prisma.vetement.findMany({ where, include: AVEC_DETAILS, orderBy: { id: 'asc' }, skip: offset, take: limit }),
+    prisma.vetement.findMany({ where, include: AVEC_DETAILS, orderBy, skip: offset, take: limit }),
     prisma.vetement.count({ where }),
   ]);
 

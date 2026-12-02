@@ -8,7 +8,12 @@
           <img [src]="imagesUrl + '/' + l.image" [alt]="l.nom" />
           <div class="details">
             <strong>{{ l.nom }}</strong>
-            <span class="etiquette">Taille {{ l.taille }} · quantité {{ l.quantite }}</span>
+            <span class="etiquette">Taille {{ l.taille }}</span>
+          </div>
+          <div class="quantite">
+            <button class="contour" [disabled]="l.quantite <= 1" (click)="panier.changerQuantite(l, -1)">−</button>
+            <span>{{ l.quantite }}</span>
+            <button class="contour" [disabled]="l.quantite >= l.stockMax" (click)="panier.changerQuantite(l, 1)">+</button>
           </div>
           <span class="prix">{{ l.prix * l.quantite | currency: 'EUR' }}</span>
           <button class="lien" (click)="panier.retirer(l)">Retirer</button>

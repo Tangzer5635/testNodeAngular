@@ -14,15 +14,23 @@ export const passer = async (utilisateurId, { adresse, lignes } = {}) => {
     const lignesCommande = [];
 
     for (const { vetementId, taille, quantite } of lignes) {
+      // Sans ce contrôle, une quantité négative augmenterait le stock
+      if (!Number.isInteger(vetementId) || typeof taille !== 'string' || !Number.isInteger(quantite) || quantite < 1) {
+        throw new HttpError(400, 'Ligne invalide : vetementId, taille et quantite (entier ≥ 1) sont attendus');
+      }
+
       // Décrémente seulement s'il reste assez de stock.
       const { count } = await tx.stock.updateMany({
         where: { vetementId, taille, quantite: { gte: quantite } },
         data: { quantite: { decrement: quantite } },
       });
-      if (count === 0) {
-        throw new HttpError(409, `Stock insuffisant (vêtement ${vetementId}, taille ${taille})`);
-      }
       const vetement = await tx.vetement.findUnique({ where: { id: vetementId } });
+      if (!vetement) {
+        throw new HttpError(404, `Le vêtement ${vetementId} n'existe plus`);
+      }
+      if (count === 0) {
+        throw new HttpError(409, `Plus assez de stock pour « ${vetement.nom} » en taille ${taille}`);
+      }
       total += Number(vetement.prix) * quantite;
       lignesCommande.push({ vetementId, taille, quantite, nom: vetement.nom, prixUnitaire: vetement.prix });
     }

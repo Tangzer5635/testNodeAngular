@@ -4,6 +4,8 @@ import * as auth from './controllers/auth.controller.js';
 import * as categories from './controllers/categorie.controller.js';
 import * as vetements from './controllers/vetement.controller.js';
 import * as commandes from './controllers/commande.controller.js';
+import * as images from './controllers/image.controller.js';
+import { uploadImage } from './middlewares/upload.js';
 
 const router = express.Router();
 const admin = [verifierToken, estAdmin];
@@ -19,6 +21,8 @@ router.get('/vetements/:id', vetements.getById);
 router.post('/vetements', admin, vetements.create);
 router.put('/vetements/:id', admin, vetements.update);
 router.delete('/vetements/:id', admin, vetements.remove);
+
+router.post('/images', admin, uploadImage, images.upload);
 
 router.post('/commandes', verifierToken, commandes.passer);
 router.get('/commandes/miennes', verifierToken, commandes.getMiennes);

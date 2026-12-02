@@ -25,6 +25,7 @@ export class VetementForm {
   imagesUrl = environment.imagesUrl;
   categories = toSignal(inject(CategorieService).getAll(), { initialValue: [] });
   charge = signal(false);
+  envoiImage = signal(false);
   erreur = signal('');
 
   tailles = this.fb.array(['XS', 'S', 'M', 'L', 'XL'].map((t) => this.ligneTaille(t, 0)));
@@ -62,6 +63,25 @@ export class VetementForm {
     return this.fb.group({
       taille: [taille, Validators.required],
       stock: [stock, [Validators.required, Validators.min(0)]],
+    });
+  }
+
+  // Envoie la photo choisie dès la sélection, puis garde le nom du fichier dans le formulaire
+  envoyerImage(event: Event): void {
+    const fichier = (event.target as HTMLInputElement).files?.[0];
+    if (!fichier) return;
+
+    this.erreur.set('');
+    this.envoiImage.set(true);
+    this.vetementService.uploadImage(fichier).subscribe({
+      next: ({ image }) => {
+        this.form.controls.image.setValue(image);
+        this.envoiImage.set(false);
+      },
+      error: (e) => {
+        this.erreur.set(e.error?.message ?? "Envoi de l'image impossible");
+        this.envoiImage.set(false);
+      },
     });
   }
 

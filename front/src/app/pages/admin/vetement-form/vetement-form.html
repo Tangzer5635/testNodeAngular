@@ -17,7 +17,17 @@
         </label>
 
         <label>Prix (€) <input type="number" step="0.01" min="0" formControlName="prix" /></label>
-        <label>Image (fichier dans back/public/images) <input formControlName="image" placeholder="tshirt-blanc.jpg" /></label>
+        <label>
+          Photo (JPG, PNG ou WEBP, 5 Mo max)
+          <input type="file" accept="image/jpeg,image/png,image/webp" (change)="envoyerImage($event)" />
+        </label>
+        <span class="etiquette">
+          @if (envoiImage()) {
+            Envoi en cours…
+          } @else {
+            Fichier : {{ form.controls.image.value || 'aucun' }}
+          }
+        </span>
         <label>Description <textarea rows="3" formControlName="description"></textarea></label>
       </div>
 
@@ -43,7 +53,7 @@
     }
 
     <div class="actions">
-      <button type="submit" [disabled]="form.invalid">Enregistrer</button>
+      <button type="submit" [disabled]="form.invalid || envoiImage()">Enregistrer</button>
       <button type="button" class="contour" routerLink="/admin/vetements">Annuler</button>
     </div>
   </form>
