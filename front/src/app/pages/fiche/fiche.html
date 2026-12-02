@@ -20,7 +20,7 @@
               class="contour"
               [class.choisie]="tailleChoisie() === s.taille"
               [disabled]="s.quantite === 0"
-              (click)="tailleChoisie.set(s.taille); ajoute.set(false)">
+              (click)="choisirTaille(s.taille)">
               {{ s.taille }}
             </button>
           }
@@ -30,6 +30,9 @@
 
         @if (ajoute()) {
           <p class="confirmation">Ajouté au panier. <a routerLink="/panier">Voir le panier</a></p>
+        }
+        @if (stockAtteint()) {
+          <p class="erreur">Tu as déjà tout le stock disponible de cette taille dans ton panier.</p>
         }
       </div>
     </div>

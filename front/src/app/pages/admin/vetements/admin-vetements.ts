@@ -39,6 +39,7 @@ export class AdminVetements {
   private filtres = computed(() => ({
     recherche: this.texte(),
     categorie: '',
+    tri: '' as const,
     limit: PAR_PAGE,
     offset: this.page() * PAR_PAGE,
     version: this.version(),

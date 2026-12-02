@@ -4,6 +4,13 @@
   <div class="filtres">
     <input type="search" class="recherche" placeholder="Rechercher un vêtement…" [formControl]="recherche" />
 
+    <select class="tri" [value]="tri()" (change)="choisirTri($any($event.target).value)">
+      <option value="">Par défaut</option>
+      <option value="nouveautes">Nouveautés</option>
+      <option value="prix-asc">Prix croissant</option>
+      <option value="prix-desc">Prix décroissant</option>
+    </select>
+
     <div class="categories">
       <button class="contour" [class.active]="categorie() === ''" (click)="choisirCategorie('')">Tout</button>
       @for (c of categories(); track c.id) {

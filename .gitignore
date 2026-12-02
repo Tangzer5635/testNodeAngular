@@ -1,3 +1,5 @@
 .env
 node_modules
 back/src/generated/
+# photos envoyées depuis l admin en développement (noms uuid)
+back/public/images/*-*-*-*-*.*

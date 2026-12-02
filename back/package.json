@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node --env-file .env index.js",
     "dev": "node --env-file .env --watch index.js",
+    "test": "node --test --experimental-test-module-mocks \"test/**/*.test.js\"",
     "db:push": "prisma db push",
     "seed": "node --env-file .env prisma/seed.js",
     "creer-admin": "node --env-file .env scripts/creer-admin.js",
@@ -22,6 +23,7 @@
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
     "pg": "^8.23.1",
     "prisma": "^7.10.1"
   },
