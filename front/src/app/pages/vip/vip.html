@@ -1,0 +1,17 @@
+<div class="page">
+  <header class="entete">
+    <span class="badge">Membres VIP</span>
+    <h1>Collection VIP</h1>
+    <p>Des pièces en édition limitée, visibles uniquement par les membres VIP.</p>
+  </header>
+
+  <div class="grille" data-cy="grille-vip">
+    @for (v of resultat().vetements; track v.id) {
+      <app-carte-vetement [vetement]="v" />
+    } @empty {
+      <p>La collection arrive bientôt.</p>
+    }
+  </div>
+
+  <app-pagination [page]="page()" [nbPages]="nbPages()" (pageChange)="allerA($event)" />
+</div>

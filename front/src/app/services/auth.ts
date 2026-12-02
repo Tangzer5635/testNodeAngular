@@ -6,6 +6,14 @@ import { environment } from '../../environments/environment';
 
 export type Role = 'client' | 'vip' | 'gestionnaire' | 'admin';
 
+// Texte affiché pour chaque rôle (l'ordre sert aussi pour les listes déroulantes)
+export const LIBELLES_ROLE: Record<Role, string> = {
+  client: 'Client',
+  vip: 'VIP',
+  gestionnaire: 'Gestionnaire',
+  admin: 'Admin',
+};
+
 export interface Utilisateur {
   sub: number;
   email: string;

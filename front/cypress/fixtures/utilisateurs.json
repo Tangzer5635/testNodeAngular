@@ -1,0 +1,23 @@
+{
+  "utilisateurs": [
+    {
+      "id": 1,
+      "nom": "Compte admin",
+      "email": "admin@test.fr",
+      "role": "admin"
+    },
+    {
+      "id": 5,
+      "nom": "Léa",
+      "email": "lea@test.fr",
+      "role": "client"
+    },
+    {
+      "id": 6,
+      "nom": "Gaspard",
+      "email": "gaspard@test.fr",
+      "role": "gestionnaire"
+    }
+  ],
+  "total": 3
+}

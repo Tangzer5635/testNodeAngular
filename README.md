@@ -91,6 +91,39 @@ Erreurs en JSON `{ message }` : 400, 401, 403, 404, 409 (stock insuffisant, emai
 ## Tests
 
 ```bash
-cd back && npm test     # 35 tests API (node:test), Prisma est remplacé par un faux : pas besoin de base
-cd front && npm test    # 23 tests Vitest : panier, auth, intercepteur, guards, service vêtements
+cd back && npm test                     # 58 tests API (node:test), Prisma est remplacé par un faux : pas besoin de base
+cd front && npm test -- --watch=false   # 35 tests Vitest : services, guards, intercepteur, composants
 ```
+
+### Tests Cypress (front, API simulée)
+
+Les tests Cypress ouvrent le vrai site dans un navigateur ; les réponses de l'API sont simulées avec `cy.intercept`
+(fichiers dans `front/cypress/fixtures`), donc pas besoin du back ni de la base.
+
+```bash
+cd front
+npm start                  # terminal 1 : le site sur http://localhost:4200
+npm run cypress:open       # terminal 2 : interface Cypress pour lancer les tests un par un
+npm run cypress:run        # ou : tous les tests sans interface
+```
+
+| Fichier | Ce qui est testé |
+|---|---|
+| `catalogue.cy.ts` | cartes, recherche, catégories, tri, pagination (Premier/Dernier, champ « page ») |
+| `connexion.cy.ts` | erreur de mot de passe, redirection selon le rôle, déconnexion |
+| `roles.cy.ts` | liens de la navbar par rôle, pages interdites, page VIP, page gestion |
+| `panier.cy.ts` | limite de stock, + et −, commande, jeton tué (401), stock épuisé (409) |
+| `admin.cy.ts` | liste des comptes, changement de rôle (confirmé ou annulé), création, suppression |
+
+`cy.visiterEn('vip', '/vip')` ouvre une page déjà connecté avec un rôle (voir `cypress/support/commands.ts`).
+
+## Rôles
+
+| Rôle | Accès |
+|---|---|
+| client | catalogue, panier, ses commandes |
+| vip | comme client + la collection VIP (`/vip`) |
+| gestionnaire | vêtements, stocks, photos et commandes (`/gestion`) |
+| admin | comptes et rôles (`/admin`) |
+
+Créer un compte avec un rôle : `docker compose exec back node scripts/creer-admin.js email motdepasse gestionnaire`.

@@ -1,0 +1,26 @@
+@use 'variables' as *;
+
+.entete {
+  padding: $espace-l;
+  margin-bottom: $espace-l;
+  background: $surface;
+  border: 1px solid rgba($attente, 0.4);
+  border-radius: $rayon;
+
+  h1 { margin: $espace-s 0; }
+  p { margin: 0; color: $texte-doux; }
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $attente;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: $espace-l;
+}

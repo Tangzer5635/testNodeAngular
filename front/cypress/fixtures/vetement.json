@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "nom": "T-shirt Nuage",
+  "description": null,
+  "prix": "21.99",
+  "image": "photo-1.jpg",
+  "categorieId": 1,
+  "categorie": {
+    "id": 1,
+    "nom": "t-shirts"
+  },
+  "stocks": [
+    {
+      "id": 10,
+      "vetementId": 1,
+      "taille": "M",
+      "quantite": 2
+    },
+    {
+      "id": 11,
+      "vetementId": 1,
+      "taille": "L",
+      "quantite": 0
+    }
+  ]
+}

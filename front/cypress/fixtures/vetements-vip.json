@@ -1,0 +1,45 @@
+{
+  "vetements": [
+    {
+      "id": 80,
+      "nom": "Manteau Diplomate",
+      "description": "Édition limitée",
+      "prix": "399.99",
+      "image": "vip-0.jpg",
+      "categorieId": 9,
+      "categorie": {
+        "id": 9,
+        "nom": "vip"
+      },
+      "stocks": [
+        {
+          "id": 800,
+          "vetementId": 80,
+          "taille": "M",
+          "quantite": 3
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "nom": "Hoodie Coulisses",
+      "description": "Édition limitée",
+      "prix": "149.99",
+      "image": "vip-1.jpg",
+      "categorieId": 9,
+      "categorie": {
+        "id": 9,
+        "nom": "vip"
+      },
+      "stocks": [
+        {
+          "id": 801,
+          "vetementId": 81,
+          "taille": "M",
+          "quantite": 3
+        }
+      ]
+    }
+  ],
+  "total": 2
+}
