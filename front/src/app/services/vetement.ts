@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { FiltresVetements, PageVetements, Vetement } from '../models/vetement';
+import { FiltresVetements, PageVetements, Vetement, VetementSaisie } from '../models/vetement';
 
 
 @Injectable({ providedIn: 'root' })
@@ -24,5 +24,17 @@ export class VetementService{
 
   getById(id:number): Observable<Vetement> {
     return this.http.get<Vetement>(`${this.url}/${id}`);
+  }
+
+  create(vetement: VetementSaisie): Observable<Vetement> {
+    return this.http.post<Vetement>(this.url, vetement);
+  }
+
+  update(id: number, vetement: VetementSaisie): Observable<Vetement> {
+    return this.http.put<Vetement>(`${this.url}/${id}`, vetement);
+  }
+
+  remove(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`);
   }
 }

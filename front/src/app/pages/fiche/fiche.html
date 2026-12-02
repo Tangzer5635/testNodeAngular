@@ -3,9 +3,7 @@
 
   @if (vetement(); as v) {
     <div class="fiche">
-      <div class="visuel">
-        <img [src]="imagesUrl + '/' + v.image" [alt]="v.nom" />
-      </div>
+      <img [src]="imagesUrl + '/' + v.image" [alt]="v.nom" />
 
       <div class="infos">
         <span class="etiquette">{{ v.categorie.nom }}</span>
@@ -15,7 +13,7 @@
           <p class="description">{{ v.description }}</p>
         }
 
-        <h3>Choisis ta taille</h3>
+        <h3>Taille</h3>
         <div class="tailles">
           @for (s of v.stocks; track s.id) {
             <button
@@ -28,10 +26,10 @@
           }
         </div>
 
-        <button class="ajouter" [disabled]="!tailleChoisie()" (click)="ajouter(v)">Ajouter au panier →</button>
+        <button class="ajouter" [disabled]="!tailleChoisie()" (click)="ajouter(v)">Ajouter au panier</button>
 
         @if (ajoute()) {
-          <p class="confirmation">✓ Ajouté au panier — <a routerLink="/panier">voir le panier</a></p>
+          <p class="confirmation">Ajouté au panier. <a routerLink="/panier">Voir le panier</a></p>
         }
       </div>
     </div>

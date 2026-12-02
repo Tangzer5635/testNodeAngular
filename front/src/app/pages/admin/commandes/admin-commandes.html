@@ -1,0 +1,41 @@
+<div class="filtres">
+  <button class="contour" [class.active]="filtre() === ''" (click)="filtre.set('')">Toutes</button>
+  @for (s of statuts; track s) {
+    <button class="contour" [class.active]="filtre() === s" (click)="filtre.set(s)">{{ libelles[s] }}</button>
+  }
+</div>
+
+@if (erreur()) {
+  <p class="erreur">{{ erreur() }}</p>
+}
+
+@for (c of commandesFiltrees(); track c.id) {
+  <article class="commande">
+    <div class="entete-commande">
+      <strong>Commande n°{{ c.id }}</strong>
+      <span>{{ c.utilisateur?.nom }} ({{ c.utilisateur?.email }})</span>
+      <span class="etiquette">{{ c.creeLe | date: 'd MMMM y, HH:mm' }}</span>
+      <span [class]="'statut ' + c.statut">{{ libelles[c.statut] }}</span>
+    </div>
+
+    <ul>
+      @for (l of c.lignes; track l.id) {
+        <li>{{ l.quantite }} × {{ l.nom }} ({{ l.taille }}) — {{ l.prixUnitaire | currency: 'EUR' }}</li>
+      }
+    </ul>
+
+    <div class="pied-commande">
+      <span class="etiquette">Livraison : {{ c.adresse }}</span>
+      <span class="prix">Total : {{ c.total | currency: 'EUR' }}</span>
+    </div>
+
+    @if (c.statut === 'en_attente') {
+      <div class="actions">
+        <button (click)="changerStatut(c, 'expediee')">Marquer expédiée</button>
+        <button class="danger" (click)="changerStatut(c, 'annulee')">Annuler</button>
+      </div>
+    }
+  </article>
+} @empty {
+  <p>Aucune commande.</p>
+}

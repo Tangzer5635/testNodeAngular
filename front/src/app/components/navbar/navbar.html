@@ -1,5 +1,4 @@
 <header class="entete">
-
   <nav class="navbar">
     <a routerLink="/" class="logo">NodeAngularTest<span>.</span></a>
 
@@ -13,6 +12,10 @@
       </a>
 
       @if (auth.estConnecte()) {
+        <a routerLink="/mes-commandes" routerLinkActive="actif">Mes commandes</a>
+        @if (auth.estAdmin()) {
+          <a routerLink="/admin" routerLinkActive="actif">Admin</a>
+        }
         <button class="contour" (click)="auth.logout()">Déconnexion</button>
       } @else {
         <button routerLink="/connexion">Connexion</button>

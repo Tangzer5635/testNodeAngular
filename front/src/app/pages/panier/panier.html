@@ -1,5 +1,5 @@
 <div class="page">
-  <h1>Ton panier <span>({{ panier.nombre() }})</span></h1>
+  <h1>Panier ({{ panier.nombre() }})</h1>
 
   <div class="contenu">
     <div class="lignes">
@@ -8,7 +8,7 @@
           <img [src]="imagesUrl + '/' + l.image" [alt]="l.nom" />
           <div class="details">
             <strong>{{ l.nom }}</strong>
-            <span class="etiquette">Taille {{ l.taille }} · × {{ l.quantite }}</span>
+            <span class="etiquette">Taille {{ l.taille }} · quantité {{ l.quantite }}</span>
           </div>
           <span class="prix">{{ l.prix * l.quantite | currency: 'EUR' }}</span>
           <button class="lien" (click)="panier.retirer(l)">Retirer</button>
@@ -23,7 +23,7 @@
 
     @if (panier.lignes().length > 0) {
       <aside class="recap">
-        <h2>Récap</h2>
+        <h2>Récapitulatif</h2>
         <div class="total">
           <span>Total</span>
           <span class="prix">{{ panier.total() | currency: 'EUR' }}</span>
@@ -34,7 +34,7 @@
           @if (erreur()) {
             <p class="erreur">{{ erreur() }}</p>
           }
-          <button [disabled]="adresse.invalid" (click)="commander()">Commander →</button>
+          <button [disabled]="adresse.invalid" (click)="commander()">Commander</button>
         } @else {
           <p>Connecte-toi pour passer commande.</p>
           <button routerLink="/connexion">Se connecter</button>

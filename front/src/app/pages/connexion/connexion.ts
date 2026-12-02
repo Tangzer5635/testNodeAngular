@@ -22,7 +22,7 @@ export class Connexion {
   valider(): void {
     const { email, motDePasse } = this.form.getRawValue();
     this.auth.login(email, motDePasse).subscribe({
-      next: () => this.router.navigate(['/']),
+      next: () => this.router.navigate([this.auth.estAdmin() ? '/admin' : '/']),
       error: (e) => this.erreur.set(e.error?.message ?? 'Connexion impossible'),
     });
   }

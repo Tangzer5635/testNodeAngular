@@ -3,50 +3,27 @@
 .retour {
   display: inline-block;
   margin-bottom: $espace-l;
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 0.8rem;
   color: $texte-doux;
-  &:hover { color: $accent; }
+  text-decoration: none;
+  &:hover { color: $texte; }
 }
 
 .fiche {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: $espace-xl;
   align-items: start;
+
+  img { width: 100%; border-radius: $rayon; }
 
   @media (max-width: 800px) { grid-template-columns: 1fr; }
 }
 
-// Cadre magenta décalé derrière la photo
-.visuel {
-  position: relative;
-  isolation: isolate;
+.infos h1 { margin: $espace-xs 0 $espace-s; }
+.infos h3 { margin-top: $espace-l; }
 
-  img { width: 100%; border-radius: $rayon; }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: $espace-m;
-    left: $espace-m;
-    right: -$espace-m;
-    bottom: -$espace-m;
-    border: 2px solid $accent;
-    border-radius: $rayon;
-    z-index: -1;
-  }
-}
-
-.infos {
-  h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 0.95; margin: $espace-s 0 $espace-m; }
-  h3 { font-size: 1.1rem; margin-top: $espace-xl; }
-}
-
-.prix { font-family: $police-titre; font-weight: 400; font-size: 2.4rem; margin: 0; }
-.description { color: $texte-doux; max-width: 45ch; }
+.prix { font-size: 1.4rem; margin: 0; }
+.description { color: $texte-doux; }
 
 .tailles {
   display: flex;
@@ -54,13 +31,8 @@
   gap: $espace-s;
   margin-bottom: $espace-l;
 
-  button { width: 3.5rem; height: 3.5rem; padding: 0; }
-  .choisie { background: $accent; border-color: $accent; }
+  button { min-width: 3rem; }
+  .choisie { background: $accent; border-color: $accent; color: #fff; }
 }
 
-.ajouter { width: 100%; padding: $espace-m; font-size: 1.05rem; }
-
-.confirmation {
-  color: $accent-2;
-  a { color: $texte; }
-}
+.confirmation { color: $succes; }
