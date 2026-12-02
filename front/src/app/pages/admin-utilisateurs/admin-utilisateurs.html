@@ -1,0 +1,77 @@
+<div class="page">
+  <h1>Utilisateurs</h1>
+
+  <div class="barre">
+    <app-barre-recherche class="recherche" placeholder="Rechercher par nom ou email…" (recherche)="rechercher($event)" />
+    <button data-cy="ouvrir-formulaire" [class.contour]="formulaireOuvert()" (click)="formulaireOuvert.set(!formulaireOuvert())">
+      {{ formulaireOuvert() ? 'Fermer' : 'Nouveau compte' }}
+    </button>
+  </div>
+
+  @if (formulaireOuvert()) {
+    <form class="nouveau" data-cy="formulaire-compte" [formGroup]="form" (ngSubmit)="creer()">
+      <label>Nom <input formControlName="nom" /></label>
+      <label>Email <input type="email" formControlName="email" /></label>
+      <label>Mot de passe (8 caractères min.) <input type="password" formControlName="motDePasse" /></label>
+      <label>
+        Rôle
+        <select formControlName="role">
+          @for (r of roles; track r) {
+            <option [value]="r">{{ libelles[r] }}</option>
+          }
+        </select>
+      </label>
+      <button type="submit" [disabled]="form.invalid">Créer le compte</button>
+    </form>
+  }
+
+  @if (message()) {
+    <p class="succes" data-cy="message">{{ message() }}</p>
+  }
+  @if (erreur()) {
+    <p class="erreur" data-cy="erreur">{{ erreur() }}</p>
+  }
+
+  <div class="tableau">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Rôle</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (u of resultat().utilisateurs; track u.id) {
+          <tr [attr.data-cy]="'compte-' + u.id">
+            <td>
+              {{ u.nom }}
+              @if (u.id === monId()) {
+                <span class="etiquette">(toi)</span>
+              }
+            </td>
+            <td>{{ u.email }}</td>
+            <td>
+              <!-- Un admin ne peut pas changer son propre rôle ni se supprimer (refusé aussi par l'API) -->
+              <select #liste [disabled]="u.id === monId()" (change)="changerRole(u, liste)">
+                @for (r of roles; track r) {
+                  <option [value]="r" [selected]="r === u.role">{{ libelles[r] }}</option>
+                }
+              </select>
+            </td>
+            <td class="droite">
+              <button class="danger petit" [disabled]="u.id === monId()" (click)="supprimer(u)">Supprimer</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4">Aucun compte.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="etiquette">{{ resultat().total }} comptes</p>
+
+  <app-pagination [page]="page()" [nbPages]="nbPages()" (pageChange)="page.set($event)" />
+</div>

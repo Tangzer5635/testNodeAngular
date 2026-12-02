@@ -1,0 +1,32 @@
+@use 'variables' as *;
+
+.barre {
+  display: flex;
+  justify-content: space-between;
+  gap: $espace-m;
+  margin-bottom: $espace-m;
+
+  .recherche { flex: 0 1 360px; }
+}
+
+// Formulaire de création sur une ligne (passe à la ligne si l'écran est étroit)
+.nouveau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: $espace-m;
+  padding: $espace-m;
+  margin-bottom: $espace-m;
+  background: $surface;
+  border: 1px solid $bordure;
+  border-radius: $rayon;
+
+  label { flex: 1 1 180px; }
+}
+
+.succes { color: $succes; }
+.erreur { margin-bottom: $espace-m; }
+
+select { padding-top: $espace-xs; padding-bottom: $espace-xs; }
+.droite { text-align: right; }
+.etiquette { margin-top: $espace-m; }

@@ -1,0 +1,83 @@
+{
+  "vetements": [
+    {
+      "id": 1,
+      "nom": "T-shirt Nuage",
+      "description": null,
+      "prix": "21.99",
+      "image": "photo-1.jpg",
+      "categorieId": 1,
+      "categorie": {
+        "id": 1,
+        "nom": "t-shirts"
+      },
+      "stocks": [
+        {
+          "id": 10,
+          "vetementId": 1,
+          "taille": "M",
+          "quantite": 2
+        },
+        {
+          "id": 11,
+          "vetementId": 1,
+          "taille": "L",
+          "quantite": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "nom": "Jean Skate",
+      "description": null,
+      "prix": "47.99",
+      "image": "photo-2.jpg",
+      "categorieId": 2,
+      "categorie": {
+        "id": 2,
+        "nom": "pantalons"
+      },
+      "stocks": [
+        {
+          "id": 20,
+          "vetementId": 2,
+          "taille": "M",
+          "quantite": 2
+        },
+        {
+          "id": 21,
+          "vetementId": 2,
+          "taille": "L",
+          "quantite": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "nom": "Hoodie Canapé",
+      "description": null,
+      "prix": "46.99",
+      "image": "photo-3.jpg",
+      "categorieId": 3,
+      "categorie": {
+        "id": 3,
+        "nom": "sweats"
+      },
+      "stocks": [
+        {
+          "id": 30,
+          "vetementId": 3,
+          "taille": "M",
+          "quantite": 2
+        },
+        {
+          "id": 31,
+          "vetementId": 3,
+          "taille": "L",
+          "quantite": 0
+        }
+      ]
+    }
+  ],
+  "total": 30
+}
