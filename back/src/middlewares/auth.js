@@ -1,37 +1,36 @@
 import jwt from 'jsonwebtoken';
-import { UnauthorizedError } from '../errors/UnauthorizedError.js';
-import { ForbiddenError } from '../errors/ForbiddenError.js';
+import prisma from '../config/prisma.js';
+import { HttpError } from '../HttpError.js';
 
-const lireJeton = (req) => {
+// Vérifie le JWT puis que sa session existe encore en base (sinon le jeton a été tué).
+export const verifierToken = async (req, res, next) => {
+  const jeton = req.headers.authorization?.replace('Bearer ', '');
+  if (!jeton) {
+    throw new HttpError(401, 'Authentification requise');
+  }
+
+  let payload;
   try {
-    return jwt.verify(req.headers.authorization.slice(7), process.env.JWT_SECRET, { algorithms: ['HS256'] });
+    payload = jwt.verify(jeton, process.env.JWT_SECRET, { algorithms: ['HS256'] });
   } catch {
-    throw new UnauthorizedError('Jeton invalide ou expiré');
+    throw new HttpError(401, 'Jeton invalide ou expiré');
   }
-};
 
-const aUnJeton = (req) => req.headers.authorization?.startsWith('Bearer ') ?? false;
-
-export const verifierToken = (req, res, next) => {
-  if (!aUnJeton(req)) {
-    throw new UnauthorizedError('Authentification requise');
+  const { count } = await prisma.session.updateMany({
+    where: { id: payload.jti },
+    data: { derniereActivite: new Date() },
+  });
+  if (count === 0) {
+    throw new HttpError(401, 'Session expirée, reconnecte-toi');
   }
-  req.utilisateur = lireJeton(req);
+
+  req.utilisateur = payload;
   next();
 };
 
-export const tokenOptionnel = (req, res, next) => {
-  if (aUnJeton(req)) {
-    req.utilisateur = lireJeton(req);
+export const estAdmin = (req, res, next) => {
+  if (req.utilisateur.role !== 'admin') {
+    throw new HttpError(403, 'Accès réservé aux admins');
   }
   next();
 };
-
-export const exigerRole = (role) => (req, res, next) => {
-  if (req.utilisateur?.role !== role) {
-    throw new ForbiddenError('Accès réservé');
-  }
-  next();
-};
-
-export const admin = [verifierToken, exigerRole('admin')];

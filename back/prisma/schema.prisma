@@ -32,42 +32,48 @@ model Vetement {
 }
 
 model Stock {
+  id         Int      @id @default(autoincrement())
   vetementId Int      @map("vetement_id")
   taille     String
   quantite   Int      @default(0)
-  ordre      Int      @default(0)
   vetement   Vetement @relation(fields: [vetementId], references: [id], onDelete: Cascade)
 
-  @@id([vetementId, taille])
+  @@unique([vetementId, taille])
   @@map("stocks")
 }
 
 model Utilisateur {
-  id              Int        @id @default(autoincrement())
-  email           String     @unique
-  nom             String?
-  motDePasseHash  String     @map("mot_de_passe_hash")
-  role            String     @default("client")
-  creeLe          DateTime   @default(now()) @map("cree_le") @db.Timestamptz
-  commandes       Commande[]
+  id             Int        @id @default(autoincrement())
+  email          String     @unique
+  nom            String
+  motDePasseHash String     @map("mot_de_passe_hash")
+  role           String     @default("client")
+  commandes      Commande[]
+  sessions       Session[]
 
   @@map("utilisateurs")
 }
 
+// Une ligne = un jeton JWT vivant. Supprimer la ligne tue le jeton.
+model Session {
+  id               String      @id @default(uuid())
+  utilisateurId    Int         @map("utilisateur_id")
+  utilisateur      Utilisateur @relation(fields: [utilisateurId], references: [id], onDelete: Cascade)
+  derniereActivite DateTime    @default(now()) @map("derniere_activite") @db.Timestamptz
+
+  @@map("sessions")
+}
+
 model Commande {
   id            Int             @id @default(autoincrement())
-  utilisateurId Int?            @map("utilisateur_id")
-  utilisateur   Utilisateur?    @relation(fields: [utilisateurId], references: [id], onDelete: SetNull)
-  nomClient     String          @map("nom_client")
-  email         String
+  utilisateurId Int             @map("utilisateur_id")
+  utilisateur   Utilisateur     @relation(fields: [utilisateurId], references: [id], onDelete: Cascade)
   adresse       String
-  total         Decimal         @default(0) @db.Decimal(10, 2)
+  total         Decimal         @db.Decimal(10, 2)
   statut        String          @default("en_attente")
   creeLe        DateTime        @default(now()) @map("cree_le") @db.Timestamptz
   lignes        LigneCommande[]
 
-  @@index([statut], map: "commandes_statut_idx")
-  @@index([utilisateurId], map: "commandes_utilisateur_idx")
   @@map("commandes")
 }
 
@@ -82,6 +88,5 @@ model LigneCommande {
   prixUnitaire Decimal   @map("prix_unitaire") @db.Decimal(10, 2)
   quantite     Int
 
-  @@index([commandeId], map: "lignes_commande_commande_idx")
   @@map("lignes_commande")
 }

@@ -10,7 +10,6 @@ services:
       - "5433:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
-      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d boutique"]
       interval: 5s
@@ -29,21 +28,11 @@ services:
       PORT: 3000
       JWT_SECRET: ${JWT_SECRET:?Définis JWT_SECRET dans le fichier .env à la racine du projet}
       JWT_EXPIRES_IN: 2h
-      CORS_ORIGIN: http://localhost:8080
-    volumes:
-      - uploads:/app/uploads
+    ports:
+      - "3000:3000"
     depends_on:
       db:
         condition: service_healthy
 
-  front:
-    build: ./front
-    restart: unless-stopped
-    ports:
-      - "8080:80"
-    depends_on:
-      - back
-
 volumes:
   db_data:
-  uploads:

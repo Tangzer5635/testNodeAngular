@@ -1,5 +1,3 @@
-import * as categorieRepository from "../repositories/categorie.repository.js";
+import prisma from '../config/prisma.js';
 
-export const getCategories = async () => {
-    return await categorieRepository.findAll();
-};
+export const getAll = () => prisma.categorie.findMany({ orderBy: { nom: 'asc' } });

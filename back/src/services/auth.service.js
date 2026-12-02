@@ -1,55 +1,39 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { UnauthorizedError } from '../errors/UnauthorizedError.js';
-import { ValidationError } from '../errors/ValidationError.js';
-import { ConflictError } from '../errors/ConflictError.js';
-import * as utilisateurRepository from '../repositories/utilisateur.repository.js';
+import prisma from '../config/prisma.js';
+import { HttpError } from '../HttpError.js';
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const normaliserEmail = (email) => email.trim().toLowerCase();
-
-const creerJeton = (utilisateur) =>
-  jwt.sign(
+// Crée une session en base et un JWT qui porte son id (jti).
+const creerJeton = async (utilisateur) => {
+  const session = await prisma.session.create({ data: { utilisateurId: utilisateur.id } });
+  const token = jwt.sign(
     { sub: utilisateur.id, email: utilisateur.email, nom: utilisateur.nom, role: utilisateur.role },
     process.env.JWT_SECRET,
-    { expiresIn: process.env.JWT_EXPIRES_IN ?? '2h' }
+    { expiresIn: process.env.JWT_EXPIRES_IN ?? '2h', jwtid: session.id }
   );
-
-export const connexion = async (email, motDePasse) => {
-  if (!email || !motDePasse || typeof email !== 'string' || typeof motDePasse !== 'string') {
-    throw new ValidationError('Email et mot de passe sont requis');
-  }
-  const utilisateur = await utilisateurRepository.findByEmail(normaliserEmail(email));
-  const motDePasseValide = utilisateur && (await bcrypt.compare(motDePasse, utilisateur.motDePasseHash));
-  if (!motDePasseValide) {
-    throw new UnauthorizedError('Email ou mot de passe incorrect');
-  }
-  return { token: creerJeton(utilisateur) };
+  return { token };
 };
 
-export const inscription = async (data) => {
-  const { nom, email, motDePasse } = data ?? {};
-  if (typeof nom !== 'string' || nom.trim().length < 2 || nom.trim().length > 100) {
-    throw new ValidationError('Le nom doit faire entre 2 et 100 caractères');
+export const inscription = async ({ nom, email, motDePasse } = {}) => {
+  if (!nom || !email || !motDePasse) {
+    throw new HttpError(400, 'nom, email et motDePasse sont obligatoires');
   }
-  if (typeof email !== 'string' || email.length > 200 || !EMAIL.test(email.trim())) {
-    throw new ValidationError("L'adresse email n'est pas valide");
+  const existe = await prisma.utilisateur.findUnique({ where: { email } });
+  if (existe) {
+    throw new HttpError(409, 'Un compte existe déjà avec cet email');
   }
-  if (typeof motDePasse !== 'string' || motDePasse.length < 8 || motDePasse.length > 72) {
-    throw new ValidationError('Le mot de passe doit faire entre 8 et 72 caractères');
-  }
-  if (!/[A-Za-z]/.test(motDePasse) || !/\d/.test(motDePasse)) {
-    throw new ValidationError('Le mot de passe doit contenir au moins une lettre et un chiffre');
-  }
-
-  const utilisateur = await utilisateurRepository.create({
-    nom: nom.trim(),
-    email: normaliserEmail(email),
-    motDePasseHash: await bcrypt.hash(motDePasse, 10),
+  const utilisateur = await prisma.utilisateur.create({
+    data: { nom, email, motDePasseHash: await bcrypt.hash(motDePasse, 10) },
   });
-  if (!utilisateur) {
-    throw new ConflictError('Un compte existe déjà avec cette adresse email');
-  }
-  return { token: creerJeton(utilisateur) };
+  return creerJeton(utilisateur);
 };
+
+export const connexion = async ({ email, motDePasse } = {}) => {
+  const utilisateur = email ? await prisma.utilisateur.findUnique({ where: { email } }) : null;
+  if (!utilisateur || !(await bcrypt.compare(motDePasse ?? '', utilisateur.motDePasseHash))) {
+    throw new HttpError(401, 'Email ou mot de passe incorrect');
+  }
+  return creerJeton(utilisateur);
+};
+
+export const deconnexion = (sessionId) => prisma.session.deleteMany({ where: { id: sessionId } });
